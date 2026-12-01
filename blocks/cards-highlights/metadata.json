@@ -14,7 +14,12 @@
       }
     ]
   },
-  "options": [],
+  "options": [
+    {
+      "class": "flush",
+      "label": "Flush (text columns without box inset)"
+    }
+  ],
   "memberVariantIds": [],
   "usage": {
     "pagesUsing": [

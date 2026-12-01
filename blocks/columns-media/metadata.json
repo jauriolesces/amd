@@ -14,7 +14,12 @@
       }
     ]
   },
-  "options": [],
+  "options": [
+    {
+      "class": "band",
+      "label": "Full-width photo band"
+    }
+  ],
   "memberVariantIds": [],
   "usage": {
     "pagesUsing": [

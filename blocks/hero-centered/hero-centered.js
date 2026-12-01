@@ -57,7 +57,8 @@ export default function decorate(block) {
       a.title = ctaLabel;
       a.textContent = ctaLabel;
       p.append(a);
-      textRow.append(p);
+      // Inside the text cell, so the button follows the copy's column
+      (textRow.querySelector(':scope > div') || textRow).append(p);
     }
   }
 

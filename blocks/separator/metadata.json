@@ -1,0 +1,15 @@
+{
+  "variantName": "separator",
+  "baseBlock": "separator",
+  "version": "1.0.0",
+  "created": "2026-12-01T00:00:00Z",
+  "visualCharacteristics": {
+    "purpose": "Thin horizontal rule between content; the Style field picks light, dark or hidden (spacer only), the Spacing field picks small, medium or large vertical padding",
+    "imagePattern": "none"
+  },
+  "contentPattern": {
+    "structure": "Two single-cell rows read as field values: row 1 style (light | dark | hidden | empty), row 2 spacing (small | medium | large | empty). Looks are set by these fields, not by block classes.",
+    "buttonCount": 0,
+    "imageCount": 0
+  }
+}

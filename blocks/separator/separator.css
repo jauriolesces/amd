@@ -5,10 +5,12 @@
     min-height: 20px;
     display: block;
 }
+
 .separator-container .separator-wrapper .separator {
     width: 100%;
     display: block;
 }
+
 .separator-wrapper .separator-line {
     display: block;
     height: 1px;
@@ -16,12 +18,16 @@
     background-color: #c1c1c1;
 }
 
+/* Not var(--light-color): on this dark theme that token is a dark surface
+   colour (sections/backgrounds), which made the "light" line darker than the default */
 .separator-wrapper .separator-block.light .separator-line {
-    background-color: var(--light-color);
+    background-color: #dcdcdc;
 }
+
 .separator-wrapper .separator-block.dark .separator-line {
     background-color: var(--dark-color);
 }
+
 .separator-wrapper .separator-block.hidden .separator-line {
     background-color: transparent;
 }
@@ -29,9 +35,11 @@
 .separator-wrapper .separator-block.small {
     padding: 2rem 0;
 }
+
 .separator-wrapper .separator-block.medium {
     padding: 4rem 0;
 }
+
 .separator-wrapper .separator-block.large {
     padding: 6rem 0;
 }

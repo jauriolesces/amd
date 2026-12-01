@@ -25,7 +25,12 @@
       }
     ]
   },
-  "options": [],
+  "options": [
+    {
+      "class": "no-scrim",
+      "label": "No scrim (photo already dark at the text edge)"
+    }
+  ],
   "memberVariantIds": [],
   "usage": {
     "pagesUsing": [

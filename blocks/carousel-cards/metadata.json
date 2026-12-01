@@ -20,7 +20,12 @@
       }
     ]
   },
-  "options": [],
+  "options": [
+    {
+      "class": "loop",
+      "label": "Loop (one dot per slide)"
+    }
+  ],
   "memberVariantIds": [],
   "usage": {
     "pagesUsing": [
