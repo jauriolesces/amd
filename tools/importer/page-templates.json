@@ -1,0 +1,543 @@
+{
+  "templates": [
+    {
+      "name": "home",
+      "urls": [
+        "https://www.amd.com/en.html"
+      ],
+      "representativeUrl": "https://www.amd.com/en.html",
+      "description": "AMD homepage: photo hero with featured news cards, Why AMD highlights, partner logo wall, AI portfolio carousel, developer banner and latest news slider",
+      "blocks": [
+        {
+          "name": "hero-showcase",
+          "instances": [
+            ".aem-GridColumn > .heroShowcase"
+          ]
+        },
+        {
+          "name": "cards-featured",
+          "instances": [
+            ".heroShowcase .carousel.glide"
+          ]
+        },
+        {
+          "name": "cards-highlights",
+          "instances": [
+            ".bg-top .columns.amd-flex-align-stretch-bg"
+          ]
+        },
+        {
+          "name": "cards-logo-wall",
+          "instances": [
+            ".bg-top .col-xl-12 .container-parsys"
+          ]
+        },
+        {
+          "name": "carousel-cards",
+          "instances": [
+            ".bg-top .carousel.carousel-btn-outside"
+          ]
+        },
+        {
+          "name": "hero-centered",
+          "instances": [
+            ".container-parsys.slab-middle"
+          ]
+        },
+        {
+          "name": "cards-news-slider",
+          "instances": [
+            ".bg-bottom .relatedContentCoveo"
+          ]
+        }
+      ],
+      "urlPattern": "/*",
+      "sections": [
+        {
+          "id": "rc4",
+          "name": "Hero with featured news",
+          "selector": [
+            ".heroShowcase.text-light",
+            ".aem-GridColumn > .heroShowcase"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-showcase",
+            "cards-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Why AMD, trusted partners and AI portfolio",
+          "selector": [
+            ".container-parsys.bg-top"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights",
+            "cards-logo-wall",
+            "carousel-cards"
+          ],
+          "defaultContent": [
+            ".bg-top .text.text-light",
+            ".bg-top .columns.amd-flex-justify-center",
+            ".bg-top .button.btn"
+          ]
+        },
+        {
+          "id": "rc6",
+          "name": "Developer Central banner",
+          "selector": [
+            ".container-parsys.slab-middle"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-centered"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc7",
+          "name": "Latest News",
+          "selector": [
+            ".container-parsys.bg-bottom"
+          ],
+          "style": null,
+          "blocks": [
+            "cards-news-slider"
+          ],
+          "defaultContent": [
+            ".bg-bottom .columns.amd-flex-align-middle"
+          ]
+        }
+      ]
+    },
+    {
+      "name": "solutions",
+      "urls": [
+        "https://www.amd.com/en/solutions/ai.html",
+        "https://www.amd.com/en/solutions/ai/silo-ai.html",
+        "https://www.amd.com/en/solutions/ai/advancing-science.html"
+      ],
+      "representativeUrl": "https://www.amd.com/en/solutions/ai.html",
+      "description": "AMD solution landing pages: video hero, in-page anchor bar, challenge text+image columns, highlight/deployment/guide/resource card grids, customer stories carousel",
+      "blocks": [
+        {
+          "name": "hero-showcase",
+          "instances": [
+            ".cmp-container:has(> .cmp-container__video)"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              ".cmp-container:has(> .cmp-container__image):has(.heroExpressive)"
+            ],
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              ".cmp-container:has(> .cmp-container__image):has(.heroExpressive)"
+            ]
+          }
+        },
+        {
+          "name": "columns-media",
+          "instances": [
+            "#challenge .columns.amd-flex-align-middle"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              "#container-431f93a663 .columns.amd-flex-justify-center:has(.col-md-10)",
+              "#container-243ce8dfa4",
+              "#container-b0aaa23735",
+              "#container-7bbb6bd58e .columns.amd-flex-justify-center"
+            ]
+          }
+        },
+        {
+          "name": "cards-highlights",
+          "instances": [
+            ".fixed-parallax .columns.amd-flex-align-stretch-bg",
+            ".fixed-parallax .columns.amd-flex-align-stretch"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              "#container-431f93a663 .columns:has(> .row.row-cols-md-3)"
+            ],
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              "#container-40f409a497 .columns:has(> .row.row-cols-md-3)",
+              "#container-cf75aeb659 .row.row-cols-xl-3"
+            ]
+          }
+        },
+        {
+          "name": "carousel-cards",
+          "instances": [
+            ".fixed-parallax .carousel.carousel-btn-outside"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              "#container-c34f39f4b8 .carousel.panelcontainer",
+              "#container-6795579f27 .carousel.panelcontainer",
+              "#container-3ef183dd31 .carousel.panelcontainer"
+            ]
+          }
+        },
+        {
+          "name": "cards-featured",
+          "instances": [
+            "#container-a7367ad98e .columns.amd-flex-justify-center:has(.col-md-10)"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              "#container-a7367ad98e .columns.amd-flex-justify-center:has(.col-md-10)"
+            ],
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              "#container-9ff94c2e4c .row.row-cols-xl-3",
+              "#container-2128c7deed .row.row-cols-xl-5"
+            ]
+          }
+        },
+        {
+          "name": "hero-centered",
+          "instances": [
+            "#container-b7cca017eb"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              "#container-b7cca017eb"
+            ]
+          }
+        },
+        {
+          "name": "cards-news-slider",
+          "instances": [
+            "#container-b23435be3b .relatedContent"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+              "#container-b23435be3b .relatedContent"
+            ]
+          }
+        },
+        {
+          "name": "embed-video-modal",
+          "instances": [
+            "#container-40f409a497 .row.row-cols-lg-1"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              "#container-40f409a497 .row.row-cols-lg-1"
+            ]
+          }
+        },
+        {
+          "name": "accordion-footnotes",
+          "instances": [
+            ".footnotes .footnote-container"
+          ],
+          "pageInstances": {
+            "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+              ".footnotes .footnote-container"
+            ]
+          }
+        }
+      ],
+      "urlPattern": "/en/solutions/*",
+      "sections": [
+        {
+          "id": "rc3",
+          "name": "Hero",
+          "selector": [
+            ".cmp-container:has(> .cmp-container__video)",
+            ".cmp-container:has(> .cmp-container__image):has(.heroExpressive)"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-showcase"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc5",
+          "name": "Anchor navigation",
+          "selector": [
+            ".anchorBar"
+          ],
+          "style": "dark-grey-gradient",
+          "blocks": [],
+          "defaultContent": [
+            ".anchorBar .anchor-bar-menu ul"
+          ]
+        },
+        {
+          "id": "rc6a",
+          "name": "The Challenge Ahead",
+          "selector": [
+            "#challenge"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "rc6b",
+          "name": "Why AMD",
+          "selector": [
+            "#why-amd"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights"
+          ],
+          "defaultContent": [
+            "#why-amd .text.text-light",
+            "#why-amd .columns.amd-flex-justify-center"
+          ]
+        },
+        {
+          "id": "rc6c",
+          "name": "Deployment Options",
+          "selector": [
+            "#development"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights"
+          ],
+          "defaultContent": [
+            "#development .columns.amd-flex-justify-center"
+          ]
+        },
+        {
+          "id": "rc6d",
+          "name": "Get Started",
+          "selector": [
+            ".fixed-parallax > .cmp-container#get-started"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights"
+          ],
+          "defaultContent": [
+            ".fixed-parallax > .cmp-container#get-started .columns.amd-flex-justify-center"
+          ]
+        },
+        {
+          "id": "rc6e",
+          "name": "Customer Success Stories",
+          "selector": [
+            "#container-08d197eeee"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-cards"
+          ],
+          "defaultContent": [
+            "#container-08d197eeee .text.text-light",
+            "#container-08d197eeee .columns.amd-flex-justify-center"
+          ]
+        },
+        {
+          "id": "rc7",
+          "name": "Resources",
+          "selector": [
+            "#container-2f5a7b5724",
+            ".content-wrapper .fixed-parallax:has(.row-cols-lg-4) > .cmp-container"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights"
+          ],
+          "defaultContent": [
+            "#container-2f5a7b5724 .columns.amd-flex-justify-center"
+          ]
+        },
+        {
+          "id": "silo-rc6",
+          "name": "Overview",
+          "selector": [
+            "#container-431f93a663"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights",
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc7",
+          "name": "Products & Services",
+          "selector": [
+            "#container-a7367ad98e"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc8",
+          "name": "World-Class AI Lab",
+          "selector": [
+            "#container-243ce8dfa4"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc9",
+          "name": "AI Platforms & Solutions",
+          "selector": [
+            "#container-b0aaa23735"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc10",
+          "name": "Enterprise AI Reference Stack",
+          "selector": [
+            "#container-7bbb6bd58e"
+          ],
+          "style": null,
+          "blocks": [
+            "columns-media"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc11",
+          "name": "Get Started",
+          "selector": [
+            "#container-b7cca017eb"
+          ],
+          "style": null,
+          "blocks": [
+            "hero-centered"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "silo-rc12",
+          "name": "Latest News",
+          "selector": [
+            "#container-b23435be3b"
+          ],
+          "style": "dark-grey",
+          "blocks": [
+            "cards-news-slider"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc6",
+          "name": "Overview",
+          "selector": [
+            "#container-40f409a497"
+          ],
+          "style": "centered",
+          "blocks": [
+            "embed-video-modal",
+            "cards-highlights"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc7",
+          "name": "Health and Life Sciences",
+          "selector": [
+            "#container-c34f39f4b8"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc8",
+          "name": "Earth and Planetary Sciences",
+          "selector": [
+            "#container-6795579f27"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc9",
+          "name": "Physical AI and Autonomous Systems",
+          "selector": [
+            "#container-3ef183dd31"
+          ],
+          "style": "centered",
+          "blocks": [
+            "carousel-cards"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc10",
+          "name": "Technologies",
+          "selector": [
+            "#container-9ff94c2e4c"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc11",
+          "name": "Product Portfolio",
+          "selector": [
+            "#container-2128c7deed"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-featured"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc12",
+          "name": "Resources",
+          "selector": [
+            "#container-cf75aeb659"
+          ],
+          "style": "centered",
+          "blocks": [
+            "cards-highlights"
+          ],
+          "defaultContent": []
+        },
+        {
+          "id": "sci-rc13",
+          "name": "Footnotes",
+          "selector": [
+            ".footnotes"
+          ],
+          "style": "dark-grey",
+          "blocks": [
+            "accordion-footnotes"
+          ],
+          "defaultContent": []
+        }
+      ]
+    }
+  ],
+  "metadata": {
+    "projectType": "xwalk"
+  }
+}

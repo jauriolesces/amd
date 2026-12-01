@@ -1,0 +1,146 @@
+/*
+ * Accordion Footnotes: slim full-width disclosure strip with a numbered list.
+ * Values from computed styles of .footnotes .footnote-container on
+ * amd.com/en/solutions/ai/advancing-science.html (closed and open, 375 and 1440).
+ */
+
+/* full-bleed strip: drop the section content inset and max-width */
+main > .section > .accordion-footnotes-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/*
+ * alone in its section: the strip replaces the section's vertical padding.
+ * Negative wrapper margins cannot shrink a section below padding-top + padding-bottom
+ * (the collapsed 56px strip is shorter than that), so the padding is dropped instead.
+ */
+main > .section:has(> .accordion-footnotes-wrapper:only-child) {
+  padding-block: 0;
+}
+
+.accordion-footnotes {
+  --accordion-footnotes-inset: max(
+    var(--brand-content-inset),
+    calc((100% - var(--brand-content-max-width)) / 2 + var(--brand-content-inset))
+  );
+
+  width: 100%;
+  color: var(--brand-light-text-color, #fff);
+  font-family: var(--brand-body-font);
+  font-size: var(--brand-body-font-size-m, 16px);
+  font-weight: 400;
+  line-height: var(--brand-body-line-height, 24px);
+}
+
+.accordion-footnotes .accordion-footnotes-item {
+  background-color: var(--brand-card-color, rgb(17 17 18));
+}
+
+.accordion-footnotes .accordion-footnotes-item + .accordion-footnotes-item {
+  border-top: 1px solid var(--brand-light-color, rgb(39 40 43));
+}
+
+/* the whole strip is the click target: 16px + 24px line + 16px = 56px */
+.accordion-footnotes .accordion-footnotes-item-label {
+  display: block;
+  padding: 16px var(--accordion-footnotes-inset);
+  color: var(--brand-light-text-color, #fff);
+  font-family: var(--brand-body-font);
+  font-size: var(--brand-body-font-size-m, 16px);
+  font-weight: 600;
+  line-height: var(--brand-body-line-height, 24px);
+  list-style: none;
+  cursor: pointer;
+}
+
+.accordion-footnotes .accordion-footnotes-item-label::-webkit-details-marker {
+  display: none;
+}
+
+.accordion-footnotes .accordion-footnotes-item-label:focus-visible {
+  outline: 2px solid var(--brand-theme-color, rgb(0 194 222));
+  outline-offset: -2px;
+}
+
+.accordion-footnotes .accordion-footnotes-item-title {
+  padding-right: 13px;
+  font-weight: 500;
+}
+
+/* Font Awesome Sharp chevron-up, 16px; rotated to point down while collapsed */
+.accordion-footnotes .accordion-footnotes-item-label::after {
+  content: '';
+  display: inline-block;
+  width: 16px;
+  height: 16px;
+  margin: 4px 0 0 4px; /* source: a word space between the label and the icon */
+  vertical-align: top;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 512 512'%3E%3Cpath d='M256 105.4l22.6 22.6 192 192 22.7 22.6-45.3 45.3-22.6-22.6L256 195.9 86.6 365.3 64 387.9 18.7 342.6l22.6-22.6 192-192L256 105.4z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transform: rotate(180deg);
+  transition: transform 0.3s;
+}
+
+.accordion-footnotes .accordion-footnotes-item[open] > .accordion-footnotes-item-label {
+  margin-bottom: 11px;
+}
+
+.accordion-footnotes .accordion-footnotes-item[open] > .accordion-footnotes-item-label::after {
+  transform: none;
+}
+
+.accordion-footnotes .accordion-footnotes-item-label:hover .accordion-footnotes-item-title {
+  text-decoration: underline;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body {
+  padding: 26px var(--accordion-footnotes-inset);
+  background-color: var(--brand-light-color, rgb(39 40 43));
+  color: var(--brand-light-text-color, #fff);
+}
+
+.accordion-footnotes .accordion-footnotes-item-body > :first-child {
+  margin-top: 0;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body ol,
+.accordion-footnotes .accordion-footnotes-item-body ul,
+.accordion-footnotes .accordion-footnotes-item-body p {
+  margin: 0 0 26px;
+  color: inherit;
+  font-size: var(--brand-body-font-size-m, 16px);
+  line-height: var(--brand-body-line-height, 24px);
+}
+
+.accordion-footnotes .accordion-footnotes-item-body ol,
+.accordion-footnotes .accordion-footnotes-item-body ul {
+  padding-left: 32px;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body ol {
+  list-style: decimal outside;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body li::marker {
+  color: inherit;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body a:any-link {
+  color: rgb(40 153 255);
+  font-weight: 400;
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+
+.accordion-footnotes .accordion-footnotes-item-body a:hover,
+.accordion-footnotes .accordion-footnotes-item-body a:focus-visible {
+  color: rgb(40 153 255);
+  text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accordion-footnotes .accordion-footnotes-item-label::after {
+    transition: none;
+  }
+}

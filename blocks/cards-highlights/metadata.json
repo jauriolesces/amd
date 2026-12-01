@@ -1,0 +1,32 @@
+{
+  "variantName": "cards-highlights",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Text-only boxes (H3 + paragraph) in a three-up row, dark grey fill — Black band with decorative abstract light-wave background artwork (4956600-homepage-logo-wall-background-enterprise-amd.jpg) behind the content; centered default content with small teal uppercase eyebrows, large white H2s and grey intro paragraphs; outlined teal buttons. Why AMD cards: dark grey boxes with white H3 and grey text, no images. Logo wall: two auto-scrolling (marquee) rows of grayscale partner logos with no links. Portfolio: horizontal carousel of image-top cards with arrows and dot indicators, blue product links.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": "1..n (one per card)",
+        "cells": [
+          "Image (optional, cell kept when empty)",
+          "Text: title heading, description, CTA link / date"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en",
+      "/en/solutions/ai",
+      "/en/solutions/ai/silo-ai",
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 3,
+    "lastUsed": "2026-11-18T21:36:33Z"
+  },
+  "reuseGuidance": "Use when cards carry no images. Leave the image cell empty; an authored image still renders on top.",
+  "sourceUrl": "https://www.amd.com/en.html",
+  "usageDescription": "Text-only feature boxes (H3 + paragraph) in a three-up row, e.g. Why AMD value propositions."
+}

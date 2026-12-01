@@ -1,0 +1,137 @@
+/*
+ * Cards Logo Wall: partner logos in two marquee rows.
+ * Source (amd.com animatedImages, speedMedium / gapMedium / sizeLarge / has-fade):
+ * 150px-wide logos, 60px gap (10px <= 768px), 52px row spacing (32px mobile),
+ * 30px/s scroll, first row moves right, second row moves left, 20% edge fade.
+ */
+.cards-logo-wall {
+  --cards-logo-wall-logo-width: 150px;
+  --cards-logo-wall-gap: 10px;
+  --cards-logo-wall-row-gap: 32px;
+
+  /* seconds per logo at 30px/s: (logo width + gap) / 30 */
+  --cards-logo-wall-item-duration: 5.3333s;
+
+  display: flex;
+  flex-direction: column;
+  gap: var(--cards-logo-wall-row-gap);
+  margin: 0 0 var(--cards-logo-wall-row-gap);
+
+  /* padding (not margin) so it stacks on the preceding paragraph's margin, as on the source */
+  padding-top: var(--cards-logo-wall-row-gap);
+  overflow: hidden;
+}
+
+.cards-logo-wall .cards-logo-wall-row {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
+}
+
+.cards-logo-wall .cards-logo-wall-track {
+  display: flex;
+  width: max-content;
+  animation: cards-logo-wall-scroll calc(var(--cards-logo-wall-count, 9) * var(--cards-logo-wall-item-duration)) linear infinite;
+  will-change: transform;
+}
+
+.cards-logo-wall .cards-logo-wall-row-reverse .cards-logo-wall-track {
+  animation-direction: reverse;
+}
+
+.cards-logo-wall .cards-logo-wall-list {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  gap: var(--cards-logo-wall-gap);
+  margin: 0;
+  padding: 0 calc(var(--cards-logo-wall-gap) / 2);
+  list-style: none;
+}
+
+.cards-logo-wall .cards-logo-wall-logo {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  line-height: 0;
+}
+
+.cards-logo-wall .cards-logo-wall-logo picture {
+  display: block;
+}
+
+.cards-logo-wall .cards-logo-wall-logo img {
+  display: block;
+  width: var(--cards-logo-wall-logo-width);
+  max-width: 100%;
+  height: auto;
+  min-height: 40px;
+  object-fit: contain;
+}
+
+/* first row scrolls right (dirRight); the reverse row scrolls left (dirLeft) */
+@keyframes cards-logo-wall-scroll {
+  from {
+    transform: translateX(-50%);
+  }
+
+  to {
+    transform: translateX(0);
+  }
+}
+
+@media (width >= 900px) {
+  .cards-logo-wall {
+    --cards-logo-wall-gap: 60px;
+    --cards-logo-wall-row-gap: 52px;
+    --cards-logo-wall-item-duration: 7s;
+  }
+}
+
+/* Static fallback: reduced motion and Universal Editor */
+@media (prefers-reduced-motion: reduce) {
+  .cards-logo-wall .cards-logo-wall-row {
+    mask-image: none;
+  }
+
+  .cards-logo-wall .cards-logo-wall-track {
+    flex-wrap: wrap;
+    justify-content: center;
+    width: auto;
+    animation: none;
+  }
+
+  .cards-logo-wall .cards-logo-wall-list {
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .cards-logo-wall .cards-logo-wall-list[aria-hidden='true'] {
+    display: none;
+  }
+}
+
+.cards-logo-wall.cards-logo-wall-static .cards-logo-wall-row {
+  mask-image: none;
+}
+
+.cards-logo-wall.cards-logo-wall-static .cards-logo-wall-track {
+  flex-wrap: wrap;
+  justify-content: center;
+  width: auto;
+  animation: none;
+}
+
+.cards-logo-wall.cards-logo-wall-static .cards-logo-wall-list {
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.cards-logo-wall.cards-logo-wall-static .cards-logo-wall-list[aria-hidden='true'] {
+  display: none;
+}
+
+/* pause on hover */
+.cards-logo-wall .cards-logo-wall-row:hover .cards-logo-wall-track {
+  animation-play-state: paused;
+}

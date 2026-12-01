@@ -11,48 +11,45 @@
       "accordion",
       "action-button",
       "button",
+      "button",
       "cards",
       "carousel",
       "columns",
       "contentfragment",
       "download-list",
+      "dm-asset",
       "dm-template",
-      "dynamic-media-image",
-      "dynamic-media-video",
+      "embed-adaptive-form",
+      "find-a-doctor",
+      "forex",
+      "form",
       "fragment",
       "hero",
       "image",
       "promotion",
       "quote",
+      "search",
+      "separator",
+      "tabs",
       "teaser",
       "text",
       "title",
       "title-block",
       "video",
-      "search",
-      "separator",
-      "tabs",
-      "form",
-      "forex",
-      "embed-adaptive-form",
-      "find-a-doctor",
-      "fragment-list"
-    ]
-  },
-  {
-    "id": "accordion",
-    "components": [
-      "accordion-item"
+      "hero-showcase",
+      "cards-featured",
+      "cards-highlights",
+      "cards-logo-wall",
+      "carousel-cards",
+      "hero-centered",
+      "cards-news-slider",
+      "columns-media",
+      "embed-video-modal",
+      "accordion-footnotes"
     ]
   },
   {
     "id": "cards",
-    "components": [
-      "card"
-    ]
-  },
-  {
-    "id": "carousel",
     "components": [
       "card"
     ]
@@ -67,12 +64,67 @@
     "id": "column",
     "components": [
       "button",
+      "dm-asset",
+      "dm-template",
       "image",
       "text",
       "title",
       "title-block",
-      "video",
-      "dynamic-media-video"
+      "video"
+    ]
+  },
+  {
+    "id": "cards-featured",
+    "components": [
+      "cards-featured-item"
+    ]
+  },
+  {
+    "id": "cards-highlights",
+    "components": [
+      "cards-highlights-item"
+    ]
+  },
+  {
+    "id": "cards-logo-wall",
+    "components": [
+      "cards-logo-wall-item"
+    ]
+  },
+  {
+    "id": "carousel-cards",
+    "components": [
+      "carousel-cards-item"
+    ]
+  },
+  {
+    "id": "cards-news-slider",
+    "components": [
+      "cards-news-slider-item"
+    ]
+  },
+  {
+    "id": "columns-media",
+    "components": [
+      "column"
+    ]
+  },
+  {
+    "id": "accordion",
+    "components": [
+      "accordion-item"
+    ]
+  },
+  {
+    "id": "accordion-footnotes",
+    "components": [
+      "accordion-footnotes-item"
+    ]
+  },
+  {
+    "id": "carousel",
+    "components": [
+      "card"
     ]
   },
   {

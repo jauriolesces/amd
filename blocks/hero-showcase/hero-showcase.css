@@ -1,0 +1,406 @@
+/*
+ * Hero Showcase (source: amd.com .heroShowcase homepage hero and the
+ * /en/solutions/ai video hero). Values are the source computed styles.
+ *
+ * Default look (homepage): text at the top of a tall dark image; when the
+ * block is followed by cards-featured, the hero extends by
+ * --hero-showcase-overlap below the text so the cards can sit on the image.
+ *
+ * Video look (.hero-showcase-has-video, added by JS): shorter hero with an
+ * eyebrow, H1, subtitle, gradient scrim and a background video.
+ */
+
+/* full-bleed: the hero starts right under the header, edge to edge */
+main > .section > .hero-showcase-wrapper {
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+main > .section > .hero-showcase-wrapper:first-child {
+  margin-top: calc(var(--brand-section-padding) * -1);
+}
+
+main > .section > .hero-showcase-wrapper:last-child {
+  margin-bottom: calc(var(--brand-section-padding) * -1);
+}
+
+.hero-showcase {
+  --hero-showcase-overlap: 0px;
+
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background-color: rgb(0 0 0);
+  color: var(--brand-text-color);
+  font-family: var(--body-font-family);
+}
+
+.hero-showcase-wrapper:has(+ .cards-featured-wrapper) .hero-showcase {
+  --hero-showcase-overlap: 484px;
+}
+
+/* background media */
+.hero-showcase .hero-showcase-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-showcase .hero-showcase-media > div,
+.hero-showcase .hero-showcase-media p {
+  height: 100%;
+  margin: 0;
+}
+
+.hero-showcase .hero-showcase-media picture,
+.hero-showcase .hero-showcase-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-showcase .hero-showcase-media img,
+.hero-showcase .hero-showcase-media video {
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero-showcase .hero-showcase-media video {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+/* text */
+.hero-showcase .hero-showcase-content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 218px 32px calc(32px + var(--hero-showcase-overlap));
+  text-align: start;
+}
+
+.hero-showcase .hero-showcase-content > div {
+  max-width: none;
+}
+
+.hero-showcase .hero-showcase-title {
+  max-width: none;
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--display-font-family);
+  font-size: 32px;
+  font-weight: 600;
+  line-height: 35.2px;
+}
+
+.hero-showcase .hero-showcase-description {
+  margin: 0 0 10px;
+  color: var(--brand-text-color);
+  font-size: 17.28px;
+  font-weight: 500;
+  line-height: 26px;
+}
+
+.hero-showcase .hero-showcase-eyebrow {
+  margin: 0 0 10px;
+  color: var(--brand-text-color);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* CTA: teal-outline button */
+main .hero-showcase .button-container {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 25px 0 0;
+  padding: 2px 0;
+}
+
+main .hero-showcase a.button:any-link {
+  display: inline-block;
+  box-sizing: border-box;
+  margin: 1px;
+  padding: 16px 34px;
+  border: var(--brand-button-border);
+  border-radius: var(--brand-button-radius);
+  background: none;
+  color: var(--brand-light-text-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: 0.48px;
+  text-decoration: none;
+  text-shadow: rgb(0 0 0 / 70%) 0 1px 3px;
+  white-space: nowrap;
+  transition: background 0.24s, border-color 0.24s, color 0.24s;
+}
+
+main .hero-showcase a.button:hover,
+main .hero-showcase a.button:focus-visible {
+  color: var(--brand-light-text-color);
+  text-decoration: underline;
+}
+
+/* video look */
+.hero-showcase.hero-showcase-has-video .hero-showcase-content {
+  padding: 50px 26px 26px;
+  background-image: linear-gradient(rgb(0 0 0 / 75%) 0, rgb(0 0 0 / 0%));
+}
+
+.hero-showcase.hero-showcase-has-video .hero-showcase-content > div {
+  text-shadow: rgb(0 0 0) 0 0 20px, rgb(0 0 0) 0 0 4px, rgb(0 0 0) 0 0 1px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 220px;
+}
+
+.hero-showcase.hero-showcase-has-video .hero-showcase-title {
+  font-weight: 500;
+}
+
+.hero-showcase.hero-showcase-has-video .hero-showcase-description {
+  margin: 0 0 26px;
+  font-size: 20.32px;
+  line-height: 27.2px;
+}
+
+.hero-showcase .hero-showcase-video-toggle {
+  position: absolute;
+  right: 20.8px;
+  bottom: 20.8px;
+  z-index: 2;
+  display: block;
+  box-sizing: border-box;
+  width: 48px;
+  height: 48px;
+  padding: 1px 6px;
+  border: 2px solid rgb(115 116 120 / 70%);
+  border-radius: 50%;
+  background: none;
+  color: rgb(116 117 121);
+  cursor: pointer;
+}
+
+/* pause icon: two bars; play icon: triangle */
+.hero-showcase .hero-showcase-video-toggle::before {
+  content: "";
+  display: block;
+  width: 12px;
+  height: 16px;
+  margin: auto;
+  border-inline: 4px solid currentcolor;
+  box-sizing: border-box;
+}
+
+.hero-showcase .hero-showcase-video-toggle.is-paused::before {
+  width: 0;
+  height: 0;
+  border-block: 8px solid transparent;
+  border-inline: 13px solid currentcolor;
+  border-inline-end: 0;
+}
+
+.hero-showcase .hero-showcase-video-toggle:hover,
+.hero-showcase .hero-showcase-video-toggle:focus-visible {
+  color: var(--brand-light-text-color);
+}
+
+@media (width >= 600px) {
+  .hero-showcase-wrapper:has(+ .cards-featured-wrapper) .hero-showcase {
+    --hero-showcase-overlap: 543px;
+  }
+
+  .hero-showcase .hero-showcase-content {
+    padding-top: 250px;
+  }
+}
+
+@media (width >= 900px) {
+  .hero-showcase-wrapper:has(+ .cards-featured-wrapper) .hero-showcase {
+    --hero-showcase-overlap: 506px;
+  }
+
+  .hero-showcase .hero-showcase-content {
+    padding: 26px 50px calc(32px + var(--hero-showcase-overlap));
+  }
+
+  /* half of the 12-column row (17px gutters) */
+  .hero-showcase .hero-showcase-content > div {
+    max-width: calc((100% + 34px) / 2 - 34px);
+  }
+
+  .hero-showcase .hero-showcase-title {
+    margin-top: 30px;
+  }
+
+  .hero-showcase .hero-showcase-description {
+    font-size: 18.241px;
+    line-height: 27.905px;
+  }
+
+  main .hero-showcase a.button:any-link {
+    font-size: 14.718px;
+    line-height: 22.077px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-content {
+    padding: 66px 26px 26px;
+    background-image: linear-gradient(90deg, rgb(0 0 0 / 90%) 2%, rgb(0 0 0 / 0%) 54%, rgb(0 0 0 / 0%));
+  }
+
+  /* 7 of 12 columns */
+  .hero-showcase.hero-showcase-has-video .hero-showcase-content > div {
+    max-width: calc((100% + 34px) * 7 / 12 - 34px);
+    min-height: 300px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-title {
+    margin-top: 0;
+    font-size: 41.6px;
+    line-height: 44.8px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-eyebrow,
+  .hero-showcase.hero-showcase-has-video .hero-showcase-description {
+    padding-bottom: 16px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-description {
+    font-size: 20.32px;
+    line-height: 27.2px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-showcase-wrapper:has(+ .cards-featured-wrapper) .hero-showcase {
+    --hero-showcase-overlap: 580px;
+  }
+
+  .hero-showcase .hero-showcase-content {
+    padding: 90px 90px calc(64px + var(--hero-showcase-overlap));
+  }
+
+  .hero-showcase .hero-showcase-title {
+    margin: 20px 0 16px;
+    font-size: 54.4px;
+    line-height: 56px;
+  }
+
+  .hero-showcase .hero-showcase-description {
+    margin: 0;
+    font-size: 19.8448px;
+    line-height: 31.064px;
+  }
+
+  main .hero-showcase .button-container {
+    padding: 0;
+  }
+
+  main .hero-showcase .button-container a.button:any-link {
+    margin: 1px 1px 27px;
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-content {
+    padding: 66px 90px 26px 180px;
+  }
+
+  /* 6 of 12 columns */
+  .hero-showcase.hero-showcase-has-video .hero-showcase-content > div {
+    max-width: calc((100% + 34px) / 2 - 34px);
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-title {
+    margin: 0 0 16px;
+    font-size: 41.6px;
+    line-height: 44.8px;
+  }
+
+  .hero-showcase.hero-showcase-has-video .hero-showcase-description {
+    margin: 0 0 26px;
+  }
+}
+
+/*
+ * Photo look (.hero-showcase-photo, added by JS when there is no video and no CTA):
+ * the short page-title banner of /en/solutions/ai/silo-ai and advancing-science
+ * (.heroExpressive). The top 50px is the source breadcrumb row. Left scrim =
+ * the source .bkgGradient (Advancing Science); opt out with the no-scrim option.
+ */
+.hero-showcase.hero-showcase-photo .hero-showcase-content {
+  padding: 50px 26px 26px;
+  background-image: linear-gradient(90deg, rgb(0 0 0 / 90%) 2%, rgb(0 0 0 / 0%) 54%, rgb(0 0 0 / 0%));
+}
+
+/* "no-scrim" block option: photos that carry their own dark edge (Silo AI) */
+.hero-showcase.hero-showcase-photo.no-scrim .hero-showcase-content {
+  background-image: none;
+}
+
+/* small screens: the text sits at the bottom of the photo */
+.hero-showcase.hero-showcase-photo .hero-showcase-content > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  max-width: none;
+  min-height: 540px;
+  text-shadow: rgb(0 0 0) 0 0 20px, rgb(0 0 0) 0 0 4px, rgb(0 0 0) 0 0 1px;
+}
+
+.hero-showcase.hero-showcase-photo .hero-showcase-title {
+  margin: 0 0 16px;
+  font-size: 32px;
+  font-weight: 500;
+  line-height: 35.2px;
+}
+
+.hero-showcase.hero-showcase-photo .hero-showcase-description {
+  margin: 0 0 26px;
+  font-size: 20.32px;
+  font-weight: 500;
+  line-height: 27.2px;
+}
+
+@media (width >= 600px) {
+  .hero-showcase.hero-showcase-photo .hero-showcase-content {
+    padding: 66px 26px 26px;
+  }
+
+  /* 7 of 12 columns, vertically centred in the 300px row */
+  .hero-showcase.hero-showcase-photo .hero-showcase-content > div {
+    justify-content: center;
+    max-width: calc((100% + 34px) * 7 / 12 - 34px);
+    min-height: 300px;
+  }
+
+  /* fluid 32.55px (600) -> 41.6px (>= 1024), line-height + 3.2px */
+  .hero-showcase.hero-showcase-photo .hero-showcase-title {
+    font-size: clamp(32px, calc(18.69px + 2.31vw), 41.6px);
+    line-height: calc(clamp(32px, calc(18.69px + 2.31vw), 41.6px) + 3.2px);
+  }
+
+  .hero-showcase.hero-showcase-photo .hero-showcase-description {
+    padding-bottom: 16px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-showcase.hero-showcase-photo .hero-showcase-content {
+    padding: 66px 90px 26px 180px;
+  }
+
+  /* 6 of 12 columns */
+  .hero-showcase.hero-showcase-photo .hero-showcase-content > div {
+    max-width: calc((100% + 34px) / 2 - 34px);
+  }
+}

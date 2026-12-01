@@ -23,6 +23,12 @@
       "id": "section",
       "fields": [
         {
+          "component": "text",
+          "name": "name",
+          "label": "Section Name",
+          "description": "The label shown for this section in the Content Tree"
+        },
+        {
           "component": "select",
           "name": "sec-spacing",
           "value": "",
@@ -30,19 +36,58 @@
           "description": "Section top spacing, default is 32px.",
           "valueType": "string",
           "options": [
-            { "name": "Default spacing", "value": "sec-spacing-default" },
-            { "name": "No space / padding", "value": "section-none" },
-            { "name": "Spacing tiny", "value": "section-tiny" },
-            { "name": "Spacing xxsmall", "value": "section-xxsmall" },
-            { "name": "Spacing xsmall", "value": "section-xsmall" },
-            { "name": "Spacing regular", "value": "section-regular" },
-            { "name": "Spacing small", "value": "section-small" },
-            { "name": "Spacing medium", "value": "section-medium" },
-            { "name": "Spacing large", "value": "section-large" },
-            { "name": "Spacing xlarge", "value": "section-xlarge" },
-            { "name": "Spacing xxlarge", "value": "section-xxlarge" },
-            { "name": "Spacing huge", "value": "section-huge" },
-            { "name": "Spacing xhuge", "value": "section-xhuge" }
+            {
+              "name": "Default spacing",
+              "value": "sec-spacing-default"
+            },
+            {
+              "name": "No space / padding",
+              "value": "section-none"
+            },
+            {
+              "name": "Spacing tiny",
+              "value": "section-tiny"
+            },
+            {
+              "name": "Spacing xxsmall",
+              "value": "section-xxsmall"
+            },
+            {
+              "name": "Spacing xsmall",
+              "value": "section-xsmall"
+            },
+            {
+              "name": "Spacing regular",
+              "value": "section-regular"
+            },
+            {
+              "name": "Spacing small",
+              "value": "section-small"
+            },
+            {
+              "name": "Spacing medium",
+              "value": "section-medium"
+            },
+            {
+              "name": "Spacing large",
+              "value": "section-large"
+            },
+            {
+              "name": "Spacing xlarge",
+              "value": "section-xlarge"
+            },
+            {
+              "name": "Spacing xxlarge",
+              "value": "section-xxlarge"
+            },
+            {
+              "name": "Spacing huge",
+              "value": "section-huge"
+            },
+            {
+              "name": "Spacing xhuge",
+              "value": "section-xhuge"
+            }
           ]
         },
         {
@@ -53,19 +98,58 @@
           "description": "Section bottom spacing, default is 32px.",
           "valueType": "string",
           "options": [
-            { "name": "Default spacing", "value": "sec-spacing-default" },
-            { "name": "No space / padding", "value": "section-none" },
-            { "name": "Spacing tiny", "value": "section-tiny" },
-            { "name": "Spacing xxsmall", "value": "section-xxsmall" },
-            { "name": "Spacing xsmall", "value": "section-xsmall" },
-            { "name": "Spacing regular", "value": "section-regular" },
-            { "name": "Spacing small", "value": "section-small" },
-            { "name": "Spacing medium", "value": "section-medium" },
-            { "name": "Spacing large", "value": "section-large" },
-            { "name": "Spacing xlarge", "value": "section-xlarge" },
-            { "name": "Spacing xxlarge", "value": "section-xxlarge" },
-            { "name": "Spacing huge", "value": "section-huge" },
-            { "name": "Spacing xhuge", "value": "section-xhuge" }
+            {
+              "name": "Default spacing",
+              "value": "sec-spacing-default"
+            },
+            {
+              "name": "No space / padding",
+              "value": "section-none"
+            },
+            {
+              "name": "Spacing tiny",
+              "value": "section-tiny"
+            },
+            {
+              "name": "Spacing xxsmall",
+              "value": "section-xxsmall"
+            },
+            {
+              "name": "Spacing xsmall",
+              "value": "section-xsmall"
+            },
+            {
+              "name": "Spacing regular",
+              "value": "section-regular"
+            },
+            {
+              "name": "Spacing small",
+              "value": "section-small"
+            },
+            {
+              "name": "Spacing medium",
+              "value": "section-medium"
+            },
+            {
+              "name": "Spacing large",
+              "value": "section-large"
+            },
+            {
+              "name": "Spacing xlarge",
+              "value": "section-xlarge"
+            },
+            {
+              "name": "Spacing xxlarge",
+              "value": "section-xxlarge"
+            },
+            {
+              "name": "Spacing huge",
+              "value": "section-huge"
+            },
+            {
+              "name": "Spacing xhuge",
+              "value": "section-xhuge"
+            }
           ]
         },
         {
@@ -75,63 +159,114 @@
           "label": "Swoosh",
           "valueType": "string",
           "options": [
-            { "name": "No Swoosh", "value": "sec-swoosh-none" },
-            { "name": "Left Center Swoosh", "value": "sec-swoosh-type1" },
-            { "name": "Left Top Swoosh", "value": "sec-swoosh-type3" },
-            { "name": "Right Top Swoosh", "value": "sec-swoosh-type2" },
-            { "name": "Swoosh for BG inside container - Desktop", "value": "sec-swoosh-type5" },
-            { "name": "Leaders profile swoosh", "value": "sec-swoosh-type6" },
-            { "name": "Primary Blue 90 theme Swoosh", "value": "sec-swoosh-primary-blue-90" }
+            {
+              "name": "No Swoosh",
+              "value": "sec-swoosh-none"
+            },
+            {
+              "name": "Left Center Swoosh",
+              "value": "sec-swoosh-type1"
+            },
+            {
+              "name": "Left Top Swoosh",
+              "value": "sec-swoosh-type3"
+            },
+            {
+              "name": "Right Top Swoosh",
+              "value": "sec-swoosh-type2"
+            },
+            {
+              "name": "Swoosh for BG inside container - Desktop",
+              "value": "sec-swoosh-type5"
+            },
+            {
+              "name": "Leaders profile swoosh",
+              "value": "sec-swoosh-type6"
+            },
+            {
+              "name": "Primary Blue 90 theme Swoosh",
+              "value": "sec-swoosh-primary-blue-90"
+            }
           ]
+        },
+        {
+          "component": "multiselect",
+          "name": "style",
+          "label": "Style",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Centered",
+              "value": "centered"
+            },
+            {
+              "name": "Dark grey",
+              "value": "dark-grey"
+            },
+            {
+              "name": "Dark grey gradient / anchor bar",
+              "value": "dark-grey-gradient"
+            }
+          ]
+        },
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Background image",
+          "description": "Decorative image drawn behind the whole section.",
+          "multi": false
         },
         {
           "component": "select",
-          "name": "style",
-          "value": "",
-          "label": "Background style",
+          "name": "bg-position",
+          "label": "Background position",
           "valueType": "string",
+          "value": "center",
           "options": [
-            { "name": "Transparent / White / Default", "value": "bg-default" },
-            { "name": "Dark Background Container", "value": "bg-primary-blue" },
-            { "name": "Primary Blue 90", "value": "bg-primary-blue-90" },
-            { "name": "Primary Blue 70", "value": "bg-primary-blue-70" },
-            { "name": "Neutrals 10", "value": "bg-neutrals-10" },
-            { "name": "Neutrals 20", "value": "bg-neutrals-20" },
-            { "name": "Background Image", "value": "bg-image" }
+            {
+              "name": "Top",
+              "value": "top"
+            },
+            {
+              "name": "Center",
+              "value": "center"
+            },
+            {
+              "name": "Bottom",
+              "value": "bottom"
+            }
           ]
         },
         {
-          "component": "container",
-          "label": "Background Image",
-          "name": "container",
+          "component": "boolean",
+          "valueType": "boolean",
+          "name": "bg-fixed",
+          "label": "Keep background fixed while scrolling",
+          "value": false
+        },
+        {
+          "component": "select",
+          "name": "divider",
+          "label": "Curved divider",
           "valueType": "string",
-          "collapsible": true,
-          "condition": {
-            "==": [{ "var": "style" }, "bg-image"]
-          },
-          "fields": [
+          "value": "none",
+          "options": [
             {
-              "component": "reference",
-              "valueType": "string",
-              "name": "image",
-              "label": "Background Image",
-              "multi": false
+              "name": "None",
+              "value": "none"
             },
             {
-              "component": "reference",
-              "valueType": "string",
-              "name": "tab-image",
-              "label": "Tablet Image",
-              "description": "Background image will be used on tablet by default.",
-              "multi": false
+              "name": "Top",
+              "value": "top"
             },
             {
-              "component": "reference",
-              "valueType": "string",
-              "name": "mob-image",
-              "label": "Mobile Image",
-              "description": "Background / Tablet image will be used on mobile by default.",
-              "multi": false
+              "name": "Bottom",
+              "value": "bottom"
+            },
+            {
+              "name": "Top and bottom",
+              "value": "both"
             }
           ]
         },
@@ -139,19 +274,13 @@
           "component": "boolean",
           "valueType": "boolean",
           "name": "sec-inside-container",
-          "label": "Show background color inside container.",
-          "condition": {
-            "!=": [{ "var": "style" }, "bg-image"]
-          }
+          "label": "Show background color inside container."
         },
         {
           "component": "boolean",
           "valueType": "boolean",
           "name": "sec-width",
-          "label": "Reduce section width.",
-          "condition": {
-            "!=": [{ "var": "style" }, "bg-image"]
-          }
+          "label": "Reduce section width."
         }
       ]
     }
@@ -160,21 +289,21 @@
     {
       "id": "section",
       "components": [
-	      "button",
-      	"cards",
-      	"carousel",
-      	"columns",
-      	"contentfragment",
-      	"dm-asset",
-      	"dm-template",
-      	"fragment",
-      	"hero",
-      	"iframe",
-      	"image",
-      	"teaser",
-      	"text",
-      	"title",
-      	"video",
+        "button",
+        "cards",
+        "carousel",
+        "columns",
+        "contentfragment",
+        "dm-asset",
+        "dm-template",
+        "fragment",
+        "hero",
+        "iframe",
+        "image",
+        "teaser",
+        "text",
+        "title",
+        "video",
         "form",
         "embed-adaptive-form"
       ]

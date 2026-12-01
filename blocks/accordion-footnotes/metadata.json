@@ -1,0 +1,30 @@
+{
+  "variantName": "accordion-footnotes",
+  "baseBlock": "accordion",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Single slim full-width strip with a small \"Footnotes\" label and chevron, collapsed by default; expands to a numbered list of footnotes in small muted text. Sits in a dark-grey (#111112) section.",
+  "contentPattern": {
+    "source": "blocks/accordion/_accordion.json + library /block-collection/accordion",
+    "rows": [
+      {
+        "row": "1..n (one per item)",
+        "cells": [
+          "Title (e.g. \"Footnotes\")",
+          "Content (rich text: ordered list of footnotes)"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-11-18T21:39:39Z"
+  },
+  "reuseGuidance": "Use at the bottom of a page for footnotes or legal references. Usually one item titled \"Footnotes\" whose content is an ordered list. Use the plain accordion for FAQ-style content.",
+  "sourceUrl": "https://www.amd.com/en/solutions/ai/advancing-science.html",
+  "usageDescription": "Collapsed \"Footnotes\" disclosure strip expanding to a numbered list."
+}

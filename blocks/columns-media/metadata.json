@@ -1,0 +1,30 @@
+{
+  "variantName": "columns-media",
+  "baseBlock": "columns",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Two-column split: a text column (small teal uppercase eyebrow, two-tone H2 pair with the second line teal, grey body paragraph, bulleted question list) beside a large decorative abstract image (globe/network artwork). Sits in a black section band; on mobile the columns stack with text first.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Column 1: rich text (eyebrow paragraph, H2s, paragraph, bullet list)",
+          "Column 2: image"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en/solutions/ai",
+      "/en/solutions/ai/silo-ai"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-18T21:30:43Z"
+  },
+  "reuseGuidance": "Use for any one-row text + image split. Image column is detected by content, so either column order works. For multi-column layouts of text only, use the base columns block.",
+  "sourceUrl": "https://www.amd.com/en/solutions/ai.html",
+  "usageDescription": "Intro or problem-statement band with a text column (eyebrow, H2 pair, paragraph, bullet list) beside a large decorative image, e.g. 'The Challenge Ahead' on the AI solutions page."
+}

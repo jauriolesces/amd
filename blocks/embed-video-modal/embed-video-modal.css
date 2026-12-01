@@ -1,0 +1,171 @@
+/*
+ * Embed Video Modal: rounded poster + YouTube-style play glyph; the video opens in a modal dialog.
+ * Values from computed styles of #container-40f409a497 a[data-modal-type=youtube] (poster) and
+ * #youtube-modal (Bootstrap modal) on amd.com/en/solutions/ai/advancing-science.html.
+ */
+.embed-video-modal {
+  margin: 46px auto 26px;
+}
+
+.embed-video-modal .embed-video-modal-trigger {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 20px;
+  background: none;
+  box-shadow: rgb(0 0 0 / 24%) 0 8px 28px 0;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.embed-video-modal .embed-video-modal-trigger picture,
+.embed-video-modal .embed-video-modal-trigger img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.embed-video-modal .embed-video-modal-trigger img {
+  object-fit: cover;
+}
+
+/* source .yt-play-button: 45px SVG, translucent black disc + white triangle */
+.embed-video-modal .embed-video-modal-play {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  z-index: 1;
+  width: 45px;
+  height: 45px;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 90 90'%3E%3Cpath d='M45 85a40 40 0 1 0 0-80 40 40 0 0 0 0 80ZM65 45 32.5 65V25L65 45Z' fill='%23000' fill-opacity='.65'/%3E%3Ccircle cx='45' cy='45' r='42.5' fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='5'/%3E%3Cpath d='M32.742 65V25L65 44.887 32.742 65Z' fill='%23fff' fill-opacity='.9'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  transform: translate(-50%, -50%);
+  pointer-events: none;
+}
+
+.embed-video-modal .embed-video-modal-trigger:focus-visible {
+  outline: 2px solid var(--brand-theme-color, rgb(0 194 222));
+  outline-offset: 2px;
+}
+
+/*
+ * modal dialog (top layer via showModal): Bootstrap .modal-dialog geometry,
+ * 8px margin + 56px/34px padding on phones, 28px top margin and 70% width on desktop
+ */
+.embed-video-modal .embed-video-modal-dialog {
+  box-sizing: border-box;
+  width: calc(100% - 16px);
+  max-width: none;
+  max-height: none;
+  margin: 8px auto auto;
+  padding: 56px 34px 0;
+  border: 0;
+  background: transparent;
+  color: var(--brand-light-text-color, #fff);
+  overflow: visible;
+}
+
+.embed-video-modal .embed-video-modal-dialog::backdrop {
+  background-color: rgb(0 0 0 / 80%);
+}
+
+.embed-video-modal .embed-video-modal-dialog[open] {
+  animation: embed-video-modal-in 0.15s linear;
+}
+
+.embed-video-modal .embed-video-modal-frame {
+  position: relative;
+  width: 100%;
+  height: 250px;
+  border-radius: 4.8px;
+  background-color: #000;
+}
+
+.embed-video-modal .embed-video-modal-frame iframe {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+/* source .btn-close.btn-close-white.position-fixed.top-0.end-0: 16px X in an 88px hit area */
+.embed-video-modal .embed-video-modal-close {
+  position: fixed;
+  top: 0;
+  right: 0;
+  display: block;
+  width: 88px;
+  height: 88px;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 4px;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+
+.embed-video-modal .embed-video-modal-close::before {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background-color: currentcolor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M.293.293a1 1 0 0 1 1.414 0L8 6.586 14.293.293a1 1 0 1 1 1.414 1.414L9.414 8l6.293 6.293a1 1 0 0 1-1.414 1.414L8 9.414l-6.293 6.293a1 1 0 0 1-1.414-1.414L6.586 8 .293 1.707a1 1 0 0 1 0-1.414Z'/%3E%3C/svg%3E") center / 16px 16px no-repeat;
+  transform: translate(-50%, -50%);
+}
+
+.embed-video-modal .embed-video-modal-close:focus-visible {
+  outline: 2px solid var(--brand-theme-color, rgb(0 194 222));
+  outline-offset: -8px;
+}
+
+body.embed-video-modal-open {
+  overflow: hidden;
+}
+
+@keyframes embed-video-modal-in {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+@media (width >= 600px) {
+  .embed-video-modal .embed-video-modal-frame {
+    height: auto;
+    aspect-ratio: 16 / 9;
+  }
+
+  .embed-video-modal .embed-video-modal-dialog {
+    width: calc(100% - 56px);
+    margin-top: 28px;
+  }
+}
+
+@media (width >= 900px) {
+  /* source .col-md-6 inside a centered row with 17px gutters */
+  .embed-video-modal {
+    width: calc((100% + 34px) / 2 - 34px);
+    margin-bottom: 46px;
+  }
+
+  .embed-video-modal .embed-video-modal-dialog {
+    width: 70%;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .embed-video-modal .embed-video-modal-dialog[open] {
+    animation: none;
+  }
+}

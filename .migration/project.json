@@ -1,0 +1,16 @@
+{
+  "type": "xwalk",
+  "sites": {
+    "amd": {
+      "libraryUrl": "https://main--sta-xwalk-boilerplate--aemysites.aem.page/tools/sidekick/library.json",
+      "previewOrg": "jauriolesces",
+      "previewSite": "amd",
+      "contentHostUrl": "author-p56818-e741270.adobeaemcloud.com",
+      "aemSitePath": "/content/amd",
+      "aemAssetsFolderPath": "/content/dam/amd",
+      "aemSiteName": "amd",
+      "aemSiteTitle": "amd",
+      "botProtected": true
+    }
+  }
+}

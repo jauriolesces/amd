@@ -1,0 +1,31 @@
+{
+  "variantName": "cards-featured",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Three static image-top news cards overlapping the hero bottom, dark translucent boxes with a Read News Release link — Full-bleed photo background (4607950-aai-homepage-hero.jpg, from rc3 div.primary which overlaps rc4 as the same visual band). Large white H1 with second line in teal emphasis, white subheading, outlined teal CTA. Three featured news cards overlap the bottom of the hero: dark translucent card, logo/product image on top, white H3 title, grey description, teal \"Read News Release\" link. Photo background belongs to the hero block, so the section is not colored.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": "1..n (one per card)",
+        "cells": [
+          "Image (optional, cell kept when empty)",
+          "Text: title heading, description, CTA link / date"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en",
+      "/en/solutions/ai/silo-ai",
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-11-18T21:36:33Z"
+  },
+  "reuseGuidance": "Use for a short, static set of image-top promo/news cards. For a scrolling news list use cards-news-slider.",
+  "sourceUrl": "https://www.amd.com/en.html",
+  "usageDescription": "Three static featured news cards (image, H3 title, description, Read News Release link), placed directly after hero-showcase."
+}

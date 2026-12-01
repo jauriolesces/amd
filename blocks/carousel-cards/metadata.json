@@ -1,0 +1,37 @@
+{
+  "variantName": "carousel-cards",
+  "baseBlock": "carousel",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Multi-slide carousel showing four image-top cards at once with arrows and dots; each card has a list of product links — Black band with decorative abstract light-wave background artwork (4956600-homepage-logo-wall-background-enterprise-amd.jpg) behind the content; centered default content with small teal uppercase eyebrows, large white H2s and grey intro paragraphs; outlined teal buttons. Why AMD cards: dark grey boxes with white H3 and grey text, no images. Logo wall: two auto-scrolling (marquee) rows of grayscale partner logos with no links. Portfolio: horizontal carousel of image-top cards with arrows and dot indicators, blue product links.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": "optional",
+        "cells": [
+          "Autoplay (true/false), Autoplay interval (ms)"
+        ]
+      },
+      {
+        "row": "1..n (one per slide)",
+        "cells": [
+          "Image (image, imageAlt)",
+          "Text: heading, description, list of links"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en",
+      "/en/solutions/ai",
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 2,
+    "lastUsed": "2026-11-18T21:36:33Z"
+  },
+  "reuseGuidance": "Use for portfolio/product-category carousels. Block-level autoplay and interval are optional.",
+  "sourceUrl": "https://www.amd.com/en.html",
+  "usageDescription": "Horizontal carousel of image-top cards (image, H3, description, list of product links) with arrows and dots; four cards per view on desktop."
+}

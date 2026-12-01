@@ -1,0 +1,218 @@
+/*
+ * Hero Centered: AMD "slab-middle" banner (amd.com/en.html "Developer Central").
+ * Mobile/tablet: 16:5 background image stacked above the text.
+ * >= 1200px: text overlays the image in the right 5/12 column, vertically centered.
+ * Values from computed styles of .container-parsys.slab-middle on the source.
+ */
+
+/* full-bleed: drop the section content inset and max-width */
+main > .section > .hero-centered-wrapper {
+  max-width: 100%;
+  padding: 0;
+}
+
+/* alone in its section: the photo band runs edge to edge, over the section padding */
+main > .section > .hero-centered-wrapper:only-child {
+  margin-block: calc(var(--brand-section-padding) * -1);
+}
+
+.hero-centered {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  isolation: isolate;
+}
+
+.hero-centered .hero-centered-media {
+  overflow: hidden;
+}
+
+.hero-centered .hero-centered-media > div,
+.hero-centered .hero-centered-media p {
+  height: 100%;
+  margin: 0;
+}
+
+.hero-centered .hero-centered-media picture,
+.hero-centered .hero-centered-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.hero-centered .hero-centered-media img {
+  aspect-ratio: 16 / 5;
+  object-fit: cover;
+  object-position: 50% 50%;
+}
+
+.hero-centered .hero-centered-content {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  padding: 56px var(--brand-content-inset);
+  text-align: left;
+}
+
+/* eyebrow */
+.hero-centered .hero-centered-content p.hero-centered-eyebrow {
+  margin: 0 0 16px;
+  color: var(--brand-theme-color);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* heading: fluid 28px -> 36.24px (0.8vw, capped at a 1600px viewport) */
+.hero-centered .hero-centered-content .hero-centered-title {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--display-font-family);
+  font-size: clamp(28px, calc(23.43px + 0.8vw), 36.24px);
+  font-weight: 500;
+  line-height: clamp(38.4px, calc(33px + 0.9375vw), 48px);
+}
+
+/* subheadline: fluid 17.28px -> 20.32px */
+.hero-centered .hero-centered-content p:not(.hero-centered-eyebrow, .button-container) {
+  margin: 0 0 26px;
+  color: var(--brand-text-color);
+  font-family: var(--body-font-family);
+  font-size: clamp(17.28px, calc(15.56px + 0.2976vw), 20.32px);
+  font-weight: 500;
+  line-height: clamp(26px, calc(22.64px + 0.585vw), 32px);
+}
+
+/* CTA: teal outline button with a trailing chevron */
+.hero-centered .hero-centered-content p.button-container {
+  display: inline-flex;
+  margin: 0 0 26px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+main .hero-centered a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  margin: 0;
+  padding: 16px 34px;
+  border: var(--brand-button-border);
+  border-radius: var(--brand-button-radius);
+  background: none;
+  color: var(--brand-light-text-color);
+  font-family: var(--body-font-family);
+  font-size: clamp(14px, calc(13.09px + 0.2424vw), 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+}
+
+main .hero-centered a.button:any-link::after {
+  content: "";
+  display: inline-block;
+  flex-shrink: 0;
+  float: none;
+  box-sizing: border-box;
+  width: 0.45em;
+  height: 0.45em;
+  margin: 0 2px 0 4px;
+  padding: 0;
+  color: inherit;
+  font-size: inherit;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: rotate(45deg);
+}
+
+main .hero-centered a.button:hover,
+main .hero-centered a.button:focus-visible {
+  color: var(--brand-light-text-color);
+  text-decoration: underline;
+}
+
+@media (width >= 1200px) {
+  /* image sets the height (16:5); taller content grows the block instead of clipping */
+  .hero-centered {
+    flex-direction: row;
+    align-items: center;
+    aspect-ratio: 16 / 5;
+  }
+
+  .hero-centered .hero-centered-media {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .hero-centered .hero-centered-media img {
+    aspect-ratio: auto;
+  }
+
+  /* text column: col-xl-5 after an empty col-xl-6 in a row with 17px gutters */
+  .hero-centered .hero-centered-content > div {
+    width: calc((100% + 34px) * 5 / 12 - 34px);
+    margin-left: calc((100% + 34px) / 2);
+  }
+
+  main .hero-centered a.button:any-link::after {
+    margin: 0 3px 0 14px;
+  }
+}
+
+/*
+ * Statement look (.hero-centered-statement, added by JS for heading + paragraph only):
+ * Silo AI "together we advance_AI" band (#container-b7cca017eb). Tall band, text
+ * centred in the middle, photo behind the whole band (fixed parallax >= 900px).
+ * Vertical padding = container 110px + empty divider (112px, 180px >= 900px).
+ */
+.hero-centered.hero-centered-statement .hero-centered-media {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.hero-centered.hero-centered-statement .hero-centered-media img {
+  aspect-ratio: auto;
+}
+
+.hero-centered.hero-centered-statement .hero-centered-content {
+  padding: 222px var(--brand-content-inset);
+  text-align: center;
+}
+
+@media (width >= 900px) {
+  /* clip the band, keep the photo pinned to the viewport while the band scrolls */
+  .hero-centered.hero-centered-statement .hero-centered-media {
+    clip-path: inset(0);
+  }
+
+  .hero-centered.hero-centered-statement .hero-centered-media img {
+    position: fixed;
+    inset: 0;
+    height: 100vh;
+    object-position: 50% 0;
+  }
+
+  .hero-centered.hero-centered-statement .hero-centered-content {
+    padding-block: 290px;
+  }
+}
+
+@media (width >= 1200px) {
+  .hero-centered.hero-centered-statement {
+    aspect-ratio: auto;
+  }
+
+  /* col-lg-5, centred */
+  .hero-centered.hero-centered-statement .hero-centered-content > div {
+    margin-inline: auto;
+  }
+}

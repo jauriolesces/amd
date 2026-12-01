@@ -1,0 +1,255 @@
+/*
+ * Cards Highlights (source: amd.com .columns.amd-flex-align-stretch[-bg])
+ * One block, several content shapes, told apart by content:
+ * - text boxes (title/eyebrow + heading + text, optional outlined button): 3 per row
+ * - image cards (:has an image cell): eBook cards, 2 per row, 5/12 wide on wide screens
+ * - link teasers (:has a link list): rounded translucent cards, 4 per row
+ */
+.cards-highlights > ul {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 26px 34px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cards-highlights .cards-highlights-card {
+  display: flex;
+  flex: 0 0 100%;
+  flex-direction: column;
+  box-sizing: border-box;
+  min-width: 0;
+  padding: 26px 34px;
+  background-color: var(--brand-card-color);
+  color: var(--brand-text-color);
+}
+
+/* "flush" option: text columns without the box inset (advancing-science
+   overview); same authored content as the silo-ai overview, so it cannot
+   be told apart by content shape */
+.cards-highlights.flush .cards-highlights-card {
+  padding: 0;
+}
+
+.cards-highlights .cards-highlights-card-image {
+  line-height: 0;
+}
+
+.cards-highlights .cards-highlights-card-image p {
+  margin: 0;
+}
+
+.cards-highlights .cards-highlights-card-image img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1200 / 675;
+  object-fit: cover;
+}
+
+.cards-highlights .cards-highlights-card-body {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+/* text */
+.cards-highlights .cards-highlights-card-body p {
+  margin: 0 0 26px;
+  font-size: 16px;
+  line-height: 24px;
+}
+
+/* eyebrow: the short paragraph right above the heading */
+.cards-highlights .cards-highlights-card-body > p:has(+ h3, + h4) {
+  margin: 0 0 16px;
+  color: var(--brand-theme-color);
+  font-family: system-ui, -apple-system, "Segoe UI", roboto, "Helvetica Neue", arial, "Open Sans", "Liberation Sans", sans-serif;
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* homepage box titles use the AMD display face */
+.cards-highlights .cards-highlights-card-body > h3 {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--display-font-family);
+  font-size: 25.6px;
+  font-weight: 500;
+  line-height: 32px;
+}
+
+.cards-highlights .cards-highlights-card-body > h4 {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--heading-font-family);
+
+  /* source scales fluidly: 19.04px (<=575px) to 22.1456px (1440px) */
+  font-size: clamp(19.04px, calc(19.04px + 3.1056 * (100vw - 575px) / 865), 22.1456px);
+  font-weight: 700;
+  line-height: 28.8px;
+}
+
+/* link list (teaser cards), pinned to the card bottom */
+.cards-highlights .cards-highlights-card-body > ul {
+  margin: auto 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+main .cards-highlights .cards-highlights-card-body > ul a:any-link {
+  display: block;
+  margin: 0 0 10px;
+  color: rgb(40 153 255);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 24px;
+  text-decoration: none;
+}
+
+/* teaser title links (source .card-heading-link) */
+main .cards-highlights .cards-highlights-card-body > h3 a:any-link {
+  color: inherit;
+  font: inherit;
+  text-decoration: none;
+}
+
+main .cards-highlights .cards-highlights-card-body > h3 a:hover {
+  text-decoration: underline;
+}
+
+/* inline text links */
+main .cards-highlights .cards-highlights-card-body p:not(.button-container) a:any-link {
+  color: rgb(40 153 255);
+  font-weight: 400;
+  text-decoration: none;
+}
+
+/* outlined teal button, pinned to the card bottom */
+main .cards-highlights .cards-highlights-card-body p.button-container {
+  display: flex;
+  margin: auto 0 26px;
+  border: 1px solid transparent;
+  border-radius: 4px;
+}
+
+main .cards-highlights a.button:any-link {
+  display: inline-block;
+  box-sizing: border-box;
+  padding: 16px 34px;
+  border: 1px solid var(--brand-theme-color);
+  border-radius: 2px;
+  color: var(--brand-light-text-color);
+
+  /* source scales fluidly: 14px/21px (<=598px) to 16px/24px (1438px) */
+  font-size: clamp(14px, calc(14px + 2 * (100vw - 598px) / 840), 16px);
+  font-weight: 600;
+  line-height: 1.5;
+  text-decoration: none;
+}
+
+/* angle-right chevron (source: Font Awesome glyph after a space) */
+main .cards-highlights a.button:any-link::after,
+main .cards-highlights .cards-highlights-card-body > ul a:any-link::after {
+  content: "";
+  display: inline-block;
+  float: none;
+  box-sizing: content-box;
+  width: 6px;
+  height: 6px;
+  margin: 0 0 0 clamp(4px, calc(4px + 10 * (100vw - 598px) / 840), 14px);
+  padding: 0;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+/* link teasers: rounded translucent cards with a link list */
+.cards-highlights:has(.cards-highlights-card-body > ul) > ul {
+  gap: 0 34px;
+}
+
+.cards-highlights:has(.cards-highlights-card-body > ul) .cards-highlights-card {
+  margin-bottom: 56px;
+  padding: 16px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  background-color: rgb(26 26 27 / 80%);
+  box-shadow: rgb(0 0 0 / 24%) 0 2px 6px 0;
+  color: var(--brand-light-text-color);
+}
+
+.cards-highlights:has(.cards-highlights-card-body > ul) .cards-highlights-card-body > h3 {
+  margin: 0 0 10px;
+  color: var(--brand-light-text-color);
+  font-family: var(--heading-font-family);
+  font-size: 16px;
+  font-weight: 600;
+  line-height: 24px;
+}
+
+.cards-highlights:has(.cards-highlights-card-body > ul) .cards-highlights-card-body > p {
+  margin: 0 0 10px;
+  padding-bottom: 6px;
+  font-size: 14px;
+  line-height: 20px;
+}
+
+main .cards-highlights .cards-highlights-card-body > ul a:any-link::after {
+  width: 5px;
+  height: 5px;
+  margin-left: 6px;
+}
+
+/* plain text columns (h4 title, no eyebrow, e.g. silo-ai / advancing-science
+   overviews): no card surface, the columns sit on the band art */
+.cards-highlights:has(.cards-highlights-card-body > h4:first-child) .cards-highlights-card {
+  background-color: transparent;
+}
+
+@media (width >= 600px) {
+  /* cards with an image, a button or links pair up first */
+  .cards-highlights:has(.cards-highlights-card-image, .button-container, .cards-highlights-card-body > ul) .cards-highlights-card {
+    flex-basis: calc((100% - 34px) / 2);
+  }
+
+  .cards-highlights:has(.cards-highlights-card-body > ul) .cards-highlights-card-body > p {
+    padding-bottom: 0;
+  }
+}
+
+@media (width >= 900px) {
+  .cards-highlights .cards-highlights-card,
+  .cards-highlights:has(.cards-highlights-card-image, .button-container, .cards-highlights-card-body > ul) .cards-highlights-card {
+    flex-basis: calc((100% - 68px) / 3);
+  }
+
+  .cards-highlights:has(.cards-highlights-card > .cards-highlights-card-image) .cards-highlights-card {
+    flex-basis: calc((100% - 34px) / 2);
+  }
+
+  /* link teasers: 4 per row; fewer than 4 cards stay 2 per row up to 1199px
+     (source row-cols-md-2 row-cols-xl-3) */
+  .cards-highlights:has(.cards-highlights-card-body > ul):has(> ul > li:nth-child(4)) .cards-highlights-card {
+    flex-basis: calc((100% - 102px) / 4);
+  }
+
+  .cards-highlights:has(.cards-highlights-card-body > ul):not(:has(> ul > li:nth-child(4))) .cards-highlights-card {
+    flex-basis: calc((100% - 34px) / 2);
+  }
+}
+
+@media (width >= 1200px) {
+  .cards-highlights:has(.cards-highlights-card > .cards-highlights-card-image) .cards-highlights-card {
+    flex-basis: calc((100% + 34px) * 5 / 12 - 34px);
+  }
+
+  .cards-highlights:has(.cards-highlights-card-body > ul):not(:has(> ul > li:nth-child(4))) .cards-highlights-card {
+    flex-basis: calc((100% - 68px) / 3);
+  }
+}

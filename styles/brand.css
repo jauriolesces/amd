@@ -1,0 +1,72 @@
+/*
+ * AMD brand tokens — extracted from https://www.amd.com/en.html and /en/solutions/ai.html
+ * (computed styles, see migration-work/brand.json).
+ * Klavika is AMD's licensed display face (self-hosted by AMD, not on Google Fonts/Typekit):
+ * it is listed first so it is used when available, otherwise Open Sans renders.
+ */
+:root {
+  /* colors */
+  --brand-background-color: #000;
+  --brand-text-color: rgb(248 249 250);
+  --brand-light-text-color: #fff;
+  --brand-muted-text-color: rgb(157 159 162);
+  --brand-link-color: #fff;
+  --brand-link-hover-color: #fff;
+  --brand-theme-color: rgb(0 194 222);
+  --brand-dark-color: #000;
+  --brand-light-color: rgb(39 40 43);
+  --brand-surface-color: rgb(26 26 27);
+  --brand-card-color: rgb(17 17 18);
+  --brand-nav-background-color: #000;
+  --brand-nav-text-color: #fff;
+  --brand-footer-background-color: #000;
+  --brand-footer-text-color: #fff;
+
+  /* fonts */
+  --brand-body-font: "Open Sans", arial, sans-serif;
+  --brand-heading-font: "Open Sans", arial, sans-serif;
+  --brand-display-font: klavika, "Open Sans", arial, sans-serif;
+
+  /* body sizes */
+  --brand-body-font-size-m: 16px;
+  --brand-body-font-size-s: 14px;
+  --brand-body-font-size-xs: 12px;
+  --brand-body-line-height: 24px;
+  --brand-subheadline-font-size: 19.845px;
+
+  /* heading sizes (mobile) */
+  --brand-heading-font-size-xxl: 36px;
+  --brand-heading-font-size-xl: 32px;
+  --brand-heading-font-size-l: 24px;
+  --brand-heading-font-size-m: 20px;
+  --brand-heading-font-size-s: 18px;
+  --brand-heading-font-size-xs: 16px;
+
+  /* spacing */
+  --brand-section-padding: 40px;
+  --brand-content-inset: 26px;
+  --brand-content-max-width: 1440px;
+  --brand-nav-height: 56px;
+
+  /* buttons */
+  --brand-button-border: 1px solid rgb(0 194 222);
+  --brand-button-radius: 2px;
+  --brand-button-padding: 16px 34px;
+}
+
+@media (width >= 900px) {
+  :root {
+    --brand-heading-font-size-xxl: 54.4px;
+    --brand-heading-font-size-xl: 48px;
+    --brand-heading-font-size-l: 24.726px;
+    --brand-heading-font-size-m: 22.146px;
+    --brand-heading-font-size-s: 16px;
+    --brand-heading-font-size-xs: 16px;
+    --brand-section-padding: 56px;
+    --brand-content-inset: 90px;
+  }
+}
+
+@media (width >= 1200px) {
+  :root { --brand-nav-height: 86px; }
+}

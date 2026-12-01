@@ -1,0 +1,30 @@
+{
+  "variantName": "cards-news-slider",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Image-top news cards with title, description and date in a sliding row with arrows and dots — Black band with decorative wave artwork at the bottom. H2 \"Latest News\" left-aligned with a \"Newsroom >\" link at the right on the same row. News list rendered as a carousel (Coveo related-content feed) of 8 cards with arrows and dots: image, H5 title, description, date.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": "1..n (one per article)",
+        "cells": [
+          "Image",
+          "Text: title (linked heading), description, date paragraph"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en",
+      "/en/solutions/ai/silo-ai"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-18T21:30:43Z"
+  },
+  "reuseGuidance": "Use for news/article feeds rendered as a sliding row. A trailing date paragraph is detected and styled separately.",
+  "sourceUrl": "https://www.amd.com/en.html",
+  "usageDescription": "Latest-news slider: image-top cards with linked title, description and date, with arrows and dots."
+}

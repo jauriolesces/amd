@@ -1,0 +1,107 @@
+{
+  "definitions": [
+    {
+      "title": "Cards Highlights",
+      "id": "cards-highlights",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block",
+            "template": {
+              "name": "Cards Highlights",
+              "filter": "cards-highlights",
+              "model": "cards-highlights"
+            }
+          }
+        }
+      }
+    },
+    {
+      "title": "Cards Highlights Item",
+      "id": "cards-highlights-item",
+      "plugins": {
+        "xwalk": {
+          "page": {
+            "resourceType": "core/franklin/components/block/v1/block/item",
+            "template": {
+              "name": "Cards Highlights Item",
+              "model": "cards-highlights-item"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "models": [
+    {
+      "id": "cards-highlights",
+      "fields": [
+        {
+          "component": "select",
+          "name": "classes",
+          "value": "",
+          "label": "Style",
+          "valueType": "string",
+          "options": [
+            {
+              "name": "Default",
+              "value": ""
+            },
+            {
+              "name": "Flush (text columns without box inset)",
+              "value": "flush"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "cards-highlights-item",
+      "fields": [
+        {
+          "component": "reference",
+          "valueType": "string",
+          "name": "image",
+          "label": "Image",
+          "multi": false
+        },
+        {
+          "component": "richtext",
+          "name": "text",
+          "value": "",
+          "label": "Text",
+          "valueType": "string"
+        },
+        {
+          "component": "select",
+          "name": "ctastyle",
+          "label": "CTA Style",
+          "valueType": "string",
+          "value": "button",
+          "options": [
+            {
+              "name": "Primary Button",
+              "value": "button"
+            },
+            {
+              "name": "Secondary Button",
+              "value": "button-secondary"
+            },
+            {
+              "name": "Dark Button",
+              "value": "button-dark"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "filters": [
+    {
+      "id": "cards-highlights",
+      "components": [
+        "cards-highlights-item"
+      ]
+    }
+  ]
+}

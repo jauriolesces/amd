@@ -1,0 +1,20 @@
+{
+  "status": "success",
+  "url": "https://www.amd.com/en/solutions/ai/silo-ai.html",
+  "path": "en/solutions/ai/silo-ai",
+  "timestamp": "2026-11-19T19:40:28.761Z",
+  "title": "AMD Silo AI",
+  "template": "solutions",
+  "blocks": [
+    "hero-showcase",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "columns-media",
+    "cards-highlights",
+    "cards-featured",
+    "hero-centered",
+    "cards-news-slider"
+  ],
+  "importScript": "cebb5d90a7e5"
+}

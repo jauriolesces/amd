@@ -1,0 +1,41 @@
+{
+  "variantName": "hero-centered",
+  "baseBlock": "hero",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Shorter banner with centered eyebrow, H2, paragraph and outlined CTA over a photo background — Full-width photo background (code/abstract artwork) with centered teal eyebrow \"ACCELERATE AI FOR DEVELOPERS\", white H2, grey paragraph and outlined teal CTA with chevron. Photo background belongs to the hero block, so the section is not colored.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Background image (image, imageAlt)"
+        ]
+      },
+      {
+        "row": 2,
+        "cells": [
+          "Text: eyebrow paragraph (optional), H2, paragraph, CTA link"
+        ]
+      },
+      {
+        "row": "3-5",
+        "cells": [
+          "Optional CTA label, CTA link, CTA style (xwalk fields)"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en",
+      "/en/solutions/ai/silo-ai"
+    ],
+    "reuseCount": 1,
+    "lastUsed": "2026-11-18T21:30:43Z"
+  },
+  "reuseGuidance": "Use for centered promotional banners between content sections. For the page-opening hero use hero-showcase.",
+  "sourceUrl": "https://www.amd.com/en.html",
+  "usageDescription": "Mid-page banner with a photo background and centered eyebrow, H2, short paragraph and a single CTA (e.g. Developer Central)."
+}

@@ -1,0 +1,22 @@
+{
+  "variantName": "cards-logo-wall",
+  "baseBlock": "cards",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Image-only partner logos in two auto-scrolling marquee rows, no text or links — Black band with decorative abstract light-wave background artwork (4956600-homepage-logo-wall-background-enterprise-amd.jpg) behind the content; centered default content with small teal uppercase eyebrows, large white H2s and grey intro paragraphs; outlined teal buttons. Why AMD cards: dark grey boxes with white H3 and grey text, no images. Logo wall: two auto-scrolling (marquee) rows of grayscale partner logos with no links. Portfolio: horizontal carousel of image-top cards with arrows and dot indicators, blue product links.",
+  "contentPattern": {
+    "rows": [
+      {
+        "row": "1..n (one per logo)",
+        "cells": [
+          "Logo image (image, imageAlt)",
+          "Text (optional, not displayed)"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": "Partner/customer logo wall: one image per row, rendered as two auto-scrolling marquee rows (split in half when more than six logos).",
+  "reuseGuidance": "Use for unlinked logo strips. Motion stops for prefers-reduced-motion and in the Universal Editor.",
+  "sourceUrl": "https://www.amd.com/en.html"
+}

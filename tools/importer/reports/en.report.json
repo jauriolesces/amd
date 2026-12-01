@@ -1,0 +1,18 @@
+{
+  "status": "success",
+  "url": "https://www.amd.com/en.html",
+  "path": "en",
+  "timestamp": "2026-11-19T19:40:37.164Z",
+  "title": "AMD ׀ together we advance_AI",
+  "template": "home",
+  "blocks": [
+    "hero-showcase",
+    "cards-featured",
+    "cards-highlights",
+    "cards-logo-wall",
+    "carousel-cards",
+    "hero-centered",
+    "cards-news-slider"
+  ],
+  "importScript": "b3d9a35c0871"
+}

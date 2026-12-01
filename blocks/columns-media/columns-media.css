@@ -1,0 +1,290 @@
+/* Columns Media: text column beside a media column (source: amd.com .columns.amd-flex-align-middle) */
+.columns-media {
+  box-sizing: border-box;
+}
+
+/* mobile: cells stack (text, then image); cells are flex items so trailing margins stay inside */
+.columns-media > .columns-media-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.columns-media > .columns-media-row > div {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-width: 0;
+}
+
+.columns-media .columns-media-text-col p {
+  margin: 0 0 26px;
+  color: var(--brand-text-color);
+  font-size: 16px;
+  line-height: 24px;
+  text-align: left;
+}
+
+/* eyebrow: short paragraph directly above a heading */
+.columns-media .columns-media-text-col p:has(+ h1, + h2, + h3) {
+  margin: 0 0 16px;
+  color: var(--brand-theme-color);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 20px;
+  letter-spacing: 0.7px;
+  text-transform: uppercase;
+}
+
+/* headings: AMD display face, fluid 34px (375) -> 50.766px (1440) -> 54px */
+.columns-media .columns-media-text-col h2 {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--display-font-family);
+  font-size: clamp(34px, calc(1.94vw + 22.83px), 54px);
+  font-weight: 600;
+  line-height: clamp(38px, calc(1.65vw + 28.48px), 55px);
+  text-align: left;
+}
+
+/* second consecutive heading is the teal half of the title */
+.columns-media .columns-media-text-col h2 + h2 {
+  color: var(--brand-theme-color);
+}
+
+.columns-media .columns-media-text-col ul {
+  margin: -16px 0 26px;
+  padding: 0 0 0 32px;
+  color: var(--brand-text-color);
+  font-size: 16px;
+  line-height: 24px;
+  list-style-type: disc;
+}
+
+.columns-media .columns-media-text-col li {
+  margin: 0;
+  padding: 0;
+}
+
+.columns-media .columns-media-img-col picture,
+.columns-media .columns-media-img-col img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* the source image component carries a 26px bottom margin (offsets its vertical centring) */
+.columns-media .columns-media-img-col picture {
+  margin: 0 0 26px;
+}
+
+.columns-media .columns-media-img-col img {
+  object-fit: fill;
+}
+
+/* desktop: two equal columns with a 34px gutter, vertically centred */
+@media (width >= 1200px) {
+  .columns-media > .columns-media-row {
+    flex-direction: row;
+    align-items: stretch;
+    gap: 34px;
+  }
+
+  .columns-media > .columns-media-row > div {
+    flex: 1 1 0;
+  }
+}
+
+/* ==========================================================================
+ * Card look (image first, no option): Silo AI "Compute to Impact",
+ * "Enterprise AI Reference Stack". Source: .col-md-10 card over a fixed
+ * short-teal-bottom-glow background, reproduced here as a gradient.
+ * ========================================================================== */
+.columns-media.columns-media-card {
+  padding: 26px 34px;
+  background-image: radial-gradient(150% 110% at 50% 100%, rgb(0 52 64) 0%, rgb(0 13 16) 100%);
+  background-color: rgb(0 13 16);
+}
+
+.columns-media.columns-media-card > .columns-media-row {
+  gap: 26px;
+}
+
+.columns-media.columns-media-card > .columns-media-row > div {
+  justify-content: flex-start;
+}
+
+.columns-media.columns-media-card .columns-media-img-col picture {
+  margin: 0;
+}
+
+.columns-media.columns-media-card .columns-media-text-col h3 {
+  margin: 0 0 16px;
+  color: var(--brand-text-color);
+  font-family: var(--heading-font-family);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 32px;
+}
+
+/* outlined white CTA (source .btn-Primary-White) */
+main .columns-media a.button:any-link {
+  display: inline-flex;
+  align-items: center;
+  box-sizing: border-box;
+  max-width: calc(100% - 2px);
+  margin: 1px; /* source wraps the link in a 1px transparent-bordered box */
+  padding: 16px 34px;
+  border: 1px solid rgb(255 255 255);
+  border-radius: 2px;
+  background-color: transparent;
+  color: rgb(255 255 255);
+  font-family: var(--body-font-family);
+  font-size: 14px;
+  font-weight: 600;
+  line-height: 21px;
+  letter-spacing: normal;
+  text-align: center;
+  text-decoration: none;
+  white-space: normal;
+  overflow: visible;
+  transition: color 0.15s ease-in-out, background-color 0.15s ease-in-out, border-color 0.15s ease-in-out;
+}
+
+/* chevron (source fa-angle-right icon) */
+main .columns-media a.button:any-link::after {
+  content: '';
+  display: inline-block;
+  flex: none;
+  float: none;
+  box-sizing: border-box;
+  width: 7px;
+  height: 7px;
+  margin: 0 2px 0 4px;
+  padding: 0;
+  border: 0;
+  border-top: 2px solid currentcolor;
+  border-right: 2px solid currentcolor;
+  border-radius: 0;
+  color: inherit;
+  transform: rotate(45deg);
+}
+
+main .columns-media a.button:any-link:hover,
+main .columns-media a.button:any-link:focus-visible {
+  background-color: rgb(255 255 255);
+  color: rgb(0 0 0);
+  text-decoration: none;
+}
+
+/* ==========================================================================
+ * Band option (.columns-media.band): Silo AI "World-Class AI Lab",
+ * "AI Platforms & Solutions". Full-bleed photo; mobile: photo on top,
+ * copy below; desktop: photo fills the 450px band, copy in the free half.
+ * ========================================================================== */
+.columns-media.band {
+  margin-inline: calc(-1 * var(--brand-content-inset));
+}
+
+.columns-media.band .columns-media-img-col {
+  order: -1;
+}
+
+.columns-media.band .columns-media-img-col picture {
+  margin: 0;
+}
+
+.columns-media.band .columns-media-img-col img {
+  aspect-ratio: 20 / 13;
+  object-fit: cover;
+  object-position: right center;
+}
+
+.columns-media.band .columns-media-img-first .columns-media-img-col img {
+  object-position: left center;
+}
+
+.columns-media.band .columns-media-text-col {
+  padding: 56px var(--brand-content-inset);
+}
+
+.columns-media.band .columns-media-text-col h2 {
+  margin: 0 0 16px;
+  font-family: var(--heading-font-family);
+  font-size: 22.4px;
+  font-weight: 700;
+  line-height: 33.6px;
+}
+
+@media (width >= 900px) {
+  .columns-media.columns-media-card {
+    width: calc((100% + 34px) * 5 / 6 - 34px);
+    margin-inline: auto;
+  }
+
+  .columns-media.columns-media-card > .columns-media-row {
+    display: grid;
+    grid-template-columns: minmax(0, 387fr) minmax(0, 555fr);
+    gap: 34px;
+  }
+
+  .columns-media.columns-media-card .columns-media-text-col h3 {
+    font-size: 24.7264px;
+  }
+
+  main .columns-media a.button:any-link {
+    font-size: 16px;
+    line-height: 24px;
+  }
+
+  main .columns-media a.button:any-link::after {
+    margin: 0 4px 0 13px;
+  }
+}
+
+@media (width >= 1200px) {
+  .columns-media.band {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-height: 450px;
+    padding: 56px var(--brand-content-inset);
+  }
+
+  .columns-media.band > .columns-media-row {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 34px;
+    width: 100%;
+  }
+
+  .columns-media.band .columns-media-img-col {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+  }
+
+  .columns-media.band .columns-media-img-col picture,
+  .columns-media.band .columns-media-img-col img,
+  .columns-media.band .columns-media-img-first .columns-media-img-col img {
+    width: 100%;
+    height: 100%;
+    aspect-ratio: auto;
+    object-position: center;
+  }
+
+  .columns-media.band .columns-media-text-col {
+    position: relative;
+    z-index: 1;
+    padding: 0;
+  }
+
+  .columns-media.band .columns-media-img-first > .columns-media-text-col {
+    grid-column: 2;
+  }
+
+  .columns-media.band .columns-media-text-col h2 {
+    font-size: 27.8016px;
+    line-height: 38.4px;
+  }
+}

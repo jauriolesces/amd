@@ -1,0 +1,29 @@
+{
+  "variantName": "embed-video-modal",
+  "baseBlock": "embed",
+  "canonicalModel": "standalone",
+  "visualCharacteristics": "Poster image (16:9, cover) with a centered circular play-button overlay; clicking opens the video in a modal dialog over a dark backdrop with a close button. Centered below the section heading on a black band.",
+  "contentPattern": {
+    "source": "library /block-collection/embed (Embed (video))",
+    "rows": [
+      {
+        "row": 1,
+        "cells": [
+          "Poster image + video URL link (YouTube watch/embed/youtu.be, Vimeo, or any embeddable URL)"
+        ]
+      }
+    ]
+  },
+  "options": [],
+  "memberVariantIds": [],
+  "usage": {
+    "pagesUsing": [
+      "/en/solutions/ai/advancing-science"
+    ],
+    "reuseCount": 0,
+    "lastUsed": "2026-11-18T21:39:39Z"
+  },
+  "reuseGuidance": "Use for a video that should play in an overlay rather than inline. Author one cell with the poster image and the video link. Without a poster, a dark 16:9 tile with the play button is shown.",
+  "sourceUrl": "https://www.amd.com/en/solutions/ai/advancing-science.html",
+  "usageDescription": "Video teaser: poster with play button that opens a YouTube video in an accessible modal (focus trap, Escape/close, iframe removed on close)."
+}
