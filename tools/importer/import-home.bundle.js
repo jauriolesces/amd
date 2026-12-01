@@ -1009,12 +1009,12 @@ var CustomImportScript = (() => {
           const img = doc.createElement("img");
           img.setAttribute("src", src);
           img.setAttribute("alt", marker.getAttribute("data-excat-bg-alt") || "");
-          cells.Image = img;
+          cells.image = img;
           const position = marker.getAttribute("data-excat-bg-position");
-          if (position && position !== "center") cells["Bg Position"] = position;
-          if (marker.getAttribute("data-excat-bg-fixed") === "true") cells["Bg Fixed"] = "true";
+          if (position && position !== "center") cells["bg-position"] = position;
+          if (marker.getAttribute("data-excat-bg-fixed") === "true") cells["bg-fixed"] = "true";
         }
-        if (divider) cells.Divider = divider;
+        if (divider) cells.divider = divider;
         const meta = WebImporter.Blocks.createBlock(doc, { name: "Section Metadata", cells });
         const nextMarker = markers[k + 1];
         const surviving = findSection(element, section);
@@ -1035,6 +1035,92 @@ var CustomImportScript = (() => {
         ALL_ATTRS.forEach((attr) => marker.removeAttribute(attr));
       });
     }
+  }
+
+  // tools/importer/transformers/amd-page-corrections.js
+  var sectionBgLinks = (files) => (main, document2) => {
+    main.querySelectorAll("table").forEach((table) => {
+      const rows = [...table.rows];
+      if (!rows.length || rows[0].textContent.trim().toLowerCase() !== "section metadata") return;
+      rows.slice(1).forEach((row) => {
+        const [key, value] = row.cells;
+        if (!key || !value || key.textContent.trim().toLowerCase() !== "image") return;
+        const img = value.querySelector("img");
+        if (!img) return;
+        let name = "";
+        try {
+          name = decodeURIComponent(new URL(img.getAttribute("src"), "https://www.amd.com/").pathname.split("/").pop());
+        } catch (e) {
+          return;
+        }
+        const dest = files[name];
+        if (!dest) return;
+        const a = document2.createElement("a");
+        a.setAttribute("href", dest);
+        a.textContent = dest;
+        value.replaceChildren(a);
+      });
+    });
+  };
+  var CORRECTIONS = {
+    // '<page URL: origin and path, no trailing slash, query or hash>': [(main, document) => { ... }],
+    "https://www.amd.com/en.html": [
+      sectionBgLinks({
+        "4956600-homepage-logo-wall-background-enterprise-amd.jpg": "/media-da/6ac4126c6209304b65d01680ba820d26.png",
+        "4956600-homepage-bottom-background-enterprise-amd.jpg": "/media-da/d1067fec07a6ffb75ec3c34e2392304b.png"
+      })
+    ],
+    "https://www.amd.com/en/solutions/ai.html": [
+      sectionBgLinks({
+        "4997850-aai-fade-background-2026.jpg": "/media-da/60a92df7059b017911a248b54469a48f.png"
+      })
+    ],
+    "https://www.amd.com/en/solutions/ai/advancing-science.html": [
+      sectionBgLinks({
+        "4001153-ai-science-abstract-bg.jpg": "/media-da/470efc5c22b05aa8f6cae73efa51ccce.png",
+        "2667050-transparent-teal-center-glow.png": "/media-da/490c2c20a14cd654d1018d76f0a1696e.png",
+        "4001153-space-bg.jpg": "/media-da/c61f564b3e63388a1a81041e7d650f2d.png",
+        "short-teal-bottom-glow-background.jpg": "/media-da/037f1e1f3ea49fb12ed926b90b19a320.jpg"
+      })
+    ],
+    "https://www.amd.com/en/solutions/ai/silo-ai.html": [
+      sectionBgLinks({
+        "2871450-solutions-background.jpg": "/media-da/f9dd1db7d8d06e21af63ddf1530b87e6.png",
+        "3104743-silo-ai-background.jpg": "/media-da/0d545bb4003bb0f5ea417067840ef8f3.png"
+      })
+    ]
+  };
+  var FRAGMENT_CORRECTIONS = {
+    // '<fragment document path, e.g. fragments/authors/jane-doe>': [(fragment, document) => { ... }],
+  };
+  var pageKey = (u) => {
+    try {
+      const { origin, pathname } = new URL(u);
+      return `${origin}${pathname.replace(/\/$/, "")}`;
+    } catch (e) {
+      return u;
+    }
+  };
+  var fragmentKey = (p) => String(p).replace(/\\/g, "/").replace(/\.plain\.html$/, "").split("/").reduce((parts, part) => {
+    if (part === "..") parts.pop();
+    else if (part && part !== ".") parts.push(part);
+    return parts;
+  }, []).join("/");
+  function applyCorrections(element, payload, pageCorrections, fragmentCorrections) {
+    const { document: document2, params } = payload || {};
+    if (!document2 || !params) return;
+    if (element === document2.body) {
+      if (!params.originalURL) return;
+      (pageCorrections[pageKey(params.originalURL)] || []).forEach((fix) => fix(element, document2));
+      return;
+    }
+    const fragment = (params.fragments || []).find((f) => f.element === element);
+    if (!fragment || typeof fragment.path !== "string") return;
+    (fragmentCorrections[fragmentKey(fragment.path)] || []).forEach((fix) => fix(element, document2));
+  }
+  function transform3(hookName, element, payload) {
+    if (hookName !== "afterTransform") return;
+    applyCorrections(element, payload, CORRECTIONS, FRAGMENT_CORRECTIONS);
   }
 
   // tools/importer/import-home.js
@@ -1163,7 +1249,8 @@ var CustomImportScript = (() => {
   var sectionTransformers = [transform2];
   var fragmentTransformers = [];
   var lateTransformers = [...sectionTransformers, ...fragmentTransformers];
-  var transformers = [transform, ...lateTransformers];
+  var correctionTransformers = [transform3];
+  var transformers = [transform, ...lateTransformers, ...correctionTransformers];
   var earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
   var CATALOG = Boolean(PAGE_TEMPLATE.pageCleanup || PAGE_TEMPLATE.blocks.some((b) => b.pageInstances));
   function executeTransformers(hookName, element, payload, list = transformers) {
@@ -1179,7 +1266,7 @@ var CustomImportScript = (() => {
   }
   function findBlocksOnPage(document2, template, url) {
     const pageBlocks = [];
-    const pageKey = (u) => {
+    const pageKey2 = (u) => {
       try {
         const { origin, pathname } = new URL(u);
         return `${origin}${pathname.replace(/\/$/, "")}`;
@@ -1187,7 +1274,7 @@ var CustomImportScript = (() => {
         return u;
       }
     };
-    const key = pageKey(url);
+    const key = pageKey2(url);
     const claim = (blockDef, selector) => {
       let matches = [];
       try {
@@ -1201,7 +1288,7 @@ var CustomImportScript = (() => {
       });
     };
     template.blocks.forEach((blockDef) => {
-      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey(u) === key);
+      const entry = Object.entries(blockDef.pageInstances || {}).find(([u]) => pageKey2(u) === key);
       (entry ? entry[1] : []).forEach((selector) => claim(blockDef, selector));
     });
     template.blocks.forEach((blockDef) => (blockDef.instances || []).forEach((selector) => claim(blockDef, selector)));

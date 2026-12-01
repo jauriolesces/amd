@@ -9,6 +9,8 @@
  * header.js only builds controls/layout around that content and wires the behavior.
  */
 
+import { fetchSiteFragment } from '../../scripts/scripts.js';
+
 const DESKTOP = window.matchMedia('(width >= 1200px)');
 
 let uid = 0;
@@ -32,22 +34,22 @@ function el(tag, attrs = {}, ...children) {
 }
 
 async function fetchNav() {
-  // metadata-independent dual fetch: /content (local preview) first, then site root (DA/EDS)
-  let base = '/content/nav.plain.html';
-  let resp = await fetch('/content/nav.plain.html');
-  if (!resp.ok) {
-    base = '/nav.plain.html';
-    resp = await fetch('/nav.plain.html');
-  }
-  if (!resp.ok) return null;
-  const html = await resp.text();
+  const fragment = await fetchSiteFragment('nav');
+  if (!fragment) return null;
   const holder = document.createElement('div');
-  holder.innerHTML = html;
+  holder.innerHTML = fragment.html;
   // image paths in the fragment are relative to the fragment, not to the current page
-  const baseUrl = new URL(base, window.location.href);
+  const baseUrl = fragment.url;
   holder.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), baseUrl).href;
   });
+  // AEM author renders rich text as <li><p>…</p> and images as <picture><img>;
+  // flatten both so the fragment has the same shape as on Edge Delivery
+  holder.querySelectorAll('picture').forEach((pic) => {
+    const img = pic.querySelector('img');
+    if (img) pic.replaceWith(img);
+  });
+  holder.querySelectorAll('li > p').forEach((p) => p.replaceWith(...p.childNodes));
   return holder;
 }
 
@@ -321,6 +323,13 @@ export default async function decorate(block) {
   const brandLink = brandSection && brandSection.querySelector('a');
   if (brandLink) {
     brandLink.className = 'nav-brand-link';
+    // an authored logo link without an image (e.g. a text-only link on AEM author)
+    // falls back to the logo shipped with the code
+    if (!brandLink.querySelector('img') && !brandLink.textContent.trim()) {
+      brandLink.append(el('img', {
+        src: `${window.hlx.codeBasePath}/icons/amd-header-logo.svg`, alt: 'AMD Logo', width: 140, height: 33,
+      }));
+    }
     brand.append(brandLink);
   }
 

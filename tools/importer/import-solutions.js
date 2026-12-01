@@ -12,6 +12,7 @@ import embedVideoModalParser from './parsers/embed-video-modal.js';
 import accordionFootnotesParser from './parsers/accordion-footnotes.js';
 import amdCleanupTransformer from './transformers/amd-cleanup.js';
 import amdSectionsTransformer from './transformers/amd-sections.js';
+import amdPageCorrectionsTransformer from './transformers/amd-page-corrections.js';
 
 const PAGE_TEMPLATE = {
   "name": "solutions",
@@ -453,7 +454,8 @@ const parsers = {
 const sectionTransformers = [amdSectionsTransformer];
 const fragmentTransformers = [];
 const lateTransformers = [...sectionTransformers, ...fragmentTransformers];
-const transformers = [amdCleanupTransformer, ...lateTransformers];
+const correctionTransformers = [amdPageCorrectionsTransformer];
+const transformers = [amdCleanupTransformer, ...lateTransformers, ...correctionTransformers];
 const earlyTransformers = transformers.filter((fn) => !lateTransformers.includes(fn));
 // Catalog selectors (pageInstances, pageCleanup) count the <script> and <hr> elements the importer
 // removes before transform, so a catalog template finds its targets in preprocess.

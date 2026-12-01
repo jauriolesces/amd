@@ -89,6 +89,49 @@ export function moveInstrumentation(from, to) {
 }
 
 /**
+ * Fetches a site-wide fragment such as the nav or footer, trying in order:
+ * 1. the page's `nav` / `footer` metadata (page property), if set
+ * 2. the site root the code is served from: on AEM author scripts load from
+ *    /content/<site>.resource/..., so the fragment is /content/<site>/<name>
+ * 3. /content/<name> (local preview), then /<name> (Edge Delivery)
+ * @param {string} name fragment name and metadata key, e.g. 'nav' or 'footer'
+ * @returns {Promise<{html: string, url: URL}|null>} the fragment HTML and its URL
+ */
+export async function fetchSiteFragment(name) {
+  const candidates = [];
+  const meta = getMetadata(name);
+  if (meta) candidates.push(new URL(meta, window.location).pathname);
+  const siteRoot = (window.hlx?.codeBasePath || '').replace(/\.resource$/, '');
+  if (siteRoot) candidates.push(`${siteRoot}/${name}`);
+  candidates.push(`/content/${name}`, `/${name}`);
+
+  for (const path of [...new Set(candidates.map((p) => p.replace(/(\.plain)?\.html$/, '')))]) {
+    const url = new URL(`${path}.plain.html`, window.location);
+    const resp = await fetch(url);
+    if (resp.ok) {
+      let html = await resp.text();
+      // On AEM author, site links such as /en/solutions/ai only exist as /content/<site>/....html
+      if (siteRoot) {
+        // <template>: parse without loading the fragment's images from the wrong base path
+        const holder = document.createElement('template');
+        holder.innerHTML = html;
+        holder.content.querySelectorAll('a[href^="/"]').forEach((a) => {
+          const href = a.getAttribute('href');
+          if (href.startsWith('//') || href.startsWith('/content/')) return;
+          const [, pathPart, rest] = href.match(/^([^?#]*)(.*)$/);
+          const clean = pathPart.replace(/\/$/, '') || '/index';
+          const page = /\.[a-z0-9]+$/i.test(clean) ? clean : `${clean}.html`;
+          a.setAttribute('href', `${siteRoot}${page}${rest}`);
+        });
+        html = holder.innerHTML;
+      }
+      return { html, url };
+    }
+  }
+  return null;
+}
+
+/**
    * load fonts.css and set a session storage flag
    */
 async function loadFonts() {

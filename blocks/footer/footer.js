@@ -7,6 +7,8 @@
  * footer.js only adds layout wrappers, toggle buttons and behavior around that content.
  */
 
+import { fetchSiteFragment } from '../../scripts/scripts.js';
+
 const DESKTOP = window.matchMedia('(width >= 900px)');
 
 let uid = 0;
@@ -30,19 +32,12 @@ function el(tag, attrs = {}, ...children) {
 }
 
 async function fetchFooter() {
-  // metadata-independent dual fetch: /content (local preview) first, then site root (DA/EDS)
-  let base = '/content/footer.plain.html';
-  let resp = await fetch('/content/footer.plain.html');
-  if (!resp.ok) {
-    base = '/footer.plain.html';
-    resp = await fetch('/footer.plain.html');
-  }
-  if (!resp.ok) return null;
-  const html = await resp.text();
+  const fragment = await fetchSiteFragment('footer');
+  if (!fragment) return null;
   const holder = document.createElement('div');
-  holder.innerHTML = html;
+  holder.innerHTML = fragment.html;
   // image paths in the fragment are relative to the fragment, not to the current page
-  const baseUrl = new URL(base, window.location.href);
+  const baseUrl = fragment.url;
   holder.querySelectorAll('img[src]').forEach((img) => {
     img.src = new URL(img.getAttribute('src'), baseUrl).href;
   });

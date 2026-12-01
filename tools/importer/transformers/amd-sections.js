@@ -15,10 +15,10 @@
  * .container-parsys column). Section Metadata is therefore placed right before the NEXT
  * matched section's break (document order), not by walking siblings.
  *
- * Section Metadata rows: style (template style), Image (decorative band background recorded by
- * amd-cleanup.js), Bg Position (top|bottom, omitted for center), Bg Fixed (true, fixed-parallax),
- * Divider (top|bottom|both, curved fade dividers). Any of them makes the section get metadata,
- * even without a template style.
+ * Section Metadata rows (named after the section model's fields): style (template style), image
+ * (decorative band background recorded by amd-cleanup.js), bg-position (top|bottom, omitted for
+ * center), bg-fixed (true, fixed-parallax), divider (top|bottom|both, curved fade dividers). Any of
+ * them makes the section get metadata, even without a template style.
  */
 const MARKER = 'data-excat-section-id';
 const FIRST_MARKER = 'data-excat-section-first';
@@ -129,12 +129,15 @@ export default function transform(hookName, element, payload) {
         const img = doc.createElement('img');
         img.setAttribute('src', src);
         img.setAttribute('alt', marker.getAttribute('data-excat-bg-alt') || '');
-        cells.Image = img;
+        // Keys must be the section model's field names (models/_section.json) or the AEM author
+        // conversion drops them. The image stays an <img> here so the import rewrites it to its
+        // local /media-da/ copy; the author conversion only keeps it once written as a link.
+        cells.image = img;
         const position = marker.getAttribute('data-excat-bg-position');
-        if (position && position !== 'center') cells['Bg Position'] = position;
-        if (marker.getAttribute('data-excat-bg-fixed') === 'true') cells['Bg Fixed'] = 'true';
+        if (position && position !== 'center') cells['bg-position'] = position;
+        if (marker.getAttribute('data-excat-bg-fixed') === 'true') cells['bg-fixed'] = 'true';
       }
-      if (divider) cells.Divider = divider;
+      if (divider) cells.divider = divider;
 
       const meta = WebImporter.Blocks.createBlock(doc, { name: 'Section Metadata', cells });
 

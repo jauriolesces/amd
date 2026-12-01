@@ -13,7 +13,8 @@
     "/content/amd/configuration:/.helix/config.json",
     "/content/amd/metadata:/metadata.json",
     "/content/amd/redirects:/redirects.json",
-    "/content/amd/placeholders:/placeholders.json"
+    "/content/amd/placeholders:/placeholders.json",
+    "/content/amd/:/"
   ],
   "includes": [
     "/content/amd/",
